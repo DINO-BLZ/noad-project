@@ -1,10 +1,10 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('content')
 
 <div class="noad-search-experience">
 
 {{-- =========================================================
-     01. EN-TÊTE SYSTÈME / PROTOCOLE
+     01. EN-TÃŠTE SYSTÃˆME / PROTOCOLE
 ========================================================== --}}
 
 <div class="search-sys-strip">
@@ -12,8 +12,8 @@
     <div class="container-search sys-flex">
 
         <div class="sys-meta-left font-mono">
-            <span class="dot-red-sq">■</span>
-            ARCHIVE SYSTÈME // PROTOCOLE RECHERCHE
+            <span class="dot-red-sq">â– </span>
+            ARCHIVE SYSTÃˆME // PROTOCOLE RECHERCHE
         </div>
 
         <div class="sys-meta-right font-mono">
@@ -41,14 +41,14 @@
             <div class="search-bar-wrap">
 
                 <span class="search-ico font-mono">
-                    ⌕
+                    âŒ•
                 </span>
 
                 <input
                     type="text"
                     name="q"
                     value="{{ $query }}"
-                    placeholder="RECHERCHER UNE PIÈCE, MATIÈRE, DROP..."
+                    placeholder="RECHERCHER UNE PIÃˆCE, MATIÃˆRE, DROP..."
                     class="search-giant-input"
                     autocomplete="off"
                     autofocus
@@ -60,7 +60,7 @@
                         class="search-clear-btn"
                         title="Effacer la recherche"
                     >
-                        ✕
+                        âœ•
                     </a>
                 @endif
 
@@ -82,8 +82,8 @@
 
                 <span class="tally-count font-bold">
                     {{ $products->total() }}
-                    RÉSULTAT{{ $products->total() > 1 ? 'S' : '' }}
-                    TROUVÉ{{ $products->total() > 1 ? 'S' : '' }}
+                    RÃ‰SULTAT{{ $products->total() > 1 ? 'S' : '' }}
+                    TROUVÃ‰{{ $products->total() > 1 ? 'S' : '' }}
                 </span>
 
                 @if($query)
@@ -123,7 +123,7 @@
             </div>
 
             <div class="section-title-right">
-                CATALOGUE PIÈCES
+                CATALOGUE PIÃˆCES
             </div>
 
         </div>
@@ -216,13 +216,13 @@
                 </div>
 
                 <h3 class="empty-title">
-                    AUCUN PRODUIT TROUVÉ
+                    AUCUN PRODUIT TROUVÃ‰
                 </h3>
 
                 @if($query)
 
                     <p class="empty-text">
-                        Aucun produit ne correspond à
+                        Aucun produit ne correspond Ã 
                         <strong>"{{ $query }}"</strong>.
                     </p>
 
@@ -238,8 +238,8 @@
                     href="{{ route('shop.index') }}"
                     class="empty-action font-mono"
                 >
-                    RETOUR À LA BOUTIQUE
-                    <span>→</span>
+                    RETOUR Ã€ LA BOUTIQUE
+                    <span>â†’</span>
                 </a>
 
             </div>
@@ -269,7 +269,7 @@
             <div class="pop-left">
 
                 <span class="glyph-trend text-accent">
-                    ↗
+                    â†—
                 </span>
 
                 RECHERCHES POPULAIRES
@@ -291,7 +291,7 @@
                         class="pop-tag"
                     >
                         {{ strtoupper($suggestion) }}
-                        <span class="arrow-up">↗</span>
+                        <span class="arrow-up">â†—</span>
                     </a>
                 @endforeach
             @else
@@ -336,7 +336,7 @@
             </span>
 
             <span class="statement-sub font-mono">
-                Toutes les pièces sont confectionnées selon un cahier des charges rigide.
+                Toutes les piÃ¨ces sont confectionnÃ©es selon un cahier des charges rigide.
             </span>
 
         </div>
@@ -344,134 +344,6 @@
     </div>
 
 </div>
-
-{{-- =========================================================
-     06. FOOTER GLOBAL NOAD
-========================================================== --}}
-
-<footer class="noad-search-footer">
-
-    <div class="container-search">
-
-        <div class="footer-top-row">
-
-            <div class="brand-id-col">
-
-                <div class="noad-logo-sq font-mono">
-                    <span>NO</span>
-                    <span>AD</span>
-                </div>
-
-                <div class="brand-text font-mono">
-
-                    <span class="brand-main">
-                        NOAD
-                    </span>
-
-                    <span class="brand-desc">
-                        NO ADVANTAGE
-                    </span>
-
-                    <span class="brand-motto text-accent">
-                        DEFEND YOUR PRINCIPLE
-                    </span>
-
-                </div>
-
-            </div>
-
-            <div class="footer-newsletter-col">
-
-                <span class="nl-title font-mono">
-                    REJOIGNEZ LA COMMUNAUTÉ
-                </span>
-
-                <p class="nl-sub">
-                    Les prochaines sorties, drops et actualités NOAD.
-                </p>
-
-                <div class="nl-form-inline">
-
-                    <input
-                        type="email"
-                        placeholder="Votre adresse e-mail"
-                        class="input-nl font-mono"
-                        disabled
-                        aria-label="Adresse e-mail newsletter"
-                    >
-
-                    <button
-                        type="button"
-                        class="btn-nl-arrow font-mono"
-                        disabled
-                        aria-label="Newsletter indisponible"
-                    >
-                        →
-                    </button>
-
-                </div>
-
-                <span class="newsletter-status font-mono">
-                    NEWSLETTER // BIENTÔT DISPONIBLE
-                </span>
-
-            </div>
-
-        </div>
-
-        <nav class="footer-links-row font-mono">
-
-            <a href="{{ route('shop.index') }}">
-                BOUTIQUE
-            </a>
-
-            <a href="{{ route('search.index') }}">
-                RECHERCHE
-            </a>
-
-        </nav>
-
-        <div class="footer-legal-bar font-mono">
-
-            <div class="legal-items">
-
-                <span>NOAD</span>
-
-                <span class="sep">/</span>
-
-                <span>NO ADVANTAGE</span>
-
-                <span class="sep">/</span>
-
-                <span>ALGIERS</span>
-
-            </div>
-
-            <div class="social-items">
-
-                <a href="#" aria-label="Instagram">
-                    INSTAGRAM
-                </a>
-
-                <a href="#" aria-label="TikTok">
-                    TIKTOK
-                </a>
-
-                <a href="#" aria-label="YouTube">
-                    YOUTUBE
-                </a>
-
-                <a href="#" aria-label="X">
-                    X
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</footer>
 </div>
 
 <style>
@@ -523,7 +395,7 @@
 
 
 /* =====================================================================
-   01. BARRE SYSTÈME
+   01. BARRE SYSTÃˆME
 ====================================================================== */
 
 .search-sys-strip {
@@ -797,7 +669,7 @@
 
 
 /* =====================================================================
-   ÉTAT VIDE
+   Ã‰TAT VIDE
 ====================================================================== */
 
 .search-empty-state {
@@ -1195,7 +1067,7 @@
 
 
 /* =====================================================================
-   RESPONSIVE — TABLET
+   RESPONSIVE â€” TABLET
 ====================================================================== */
 
 @media (max-width: 1080px) {
@@ -1208,7 +1080,7 @@
 
 
 /* =====================================================================
-   RESPONSIVE — MOBILE
+   RESPONSIVE â€” MOBILE
 ====================================================================== */
 
 @media (max-width: 600px) {

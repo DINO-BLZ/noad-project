@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('robots', 'noindex, nofollow')
 
@@ -7,20 +7,20 @@
 <div class="noad-whitelist-page">
 
     {{-- =========================================================
-         01. BANDE TECHNIQUE SUPÉRIEURE
+         01. BANDE TECHNIQUE SUPÃ‰RIEURE
     ========================================================== --}}
 
     <div class="wl-top-strip">
         <div class="container-wl strip-flex">
 
             <div class="strip-left font-mono">
-                <span class="dot-red-sq">■</span>
+                <span class="dot-red-sq">â– </span>
                 SYS.ID: WL-ALGER-2026 // ADMISSION RESTREINTE
             </div>
 
             <div class="strip-right font-mono">
-                <span class="pulse-dot">●</span>
-                REGISTRE OPÉRATIONNEL // CANDIDATURE UNIQUE PAR COMPTE
+                <span class="pulse-dot">â—</span>
+                REGISTRE OPÃ‰RATIONNEL // CANDIDATURE UNIQUE PAR COMPTE
             </div>
 
         </div>
@@ -30,7 +30,7 @@
     <div class="container-wl">
 
         {{-- =====================================================
-             02. EN-TÊTE & FIL D'ARIANE
+             02. EN-TÃŠTE & FIL D'ARIANE
         ====================================================== --}}
 
         <div class="wl-header-section">
@@ -54,7 +54,7 @@
                 </span>
 
                 <span class="meta-tag">
-                    PROTOCOLE D'ACCÈS ANTICIPÉ
+                    PROTOCOLE D'ACCÃˆS ANTICIPÃ‰
                 </span>
 
             </div>
@@ -69,10 +69,10 @@
                     </h1>
 
                     <p class="wl-lead-desc">
-                        L'accès aux allocations numérotées et drops restreints NOAD
-                        s'effectue exclusivement sous réserve de validation par notre atelier.
-                        Les adhérents enregistrés disposent d'un créneau prioritaire sécurisé
-                        par clé cryptée.
+                        L'accÃ¨s aux allocations numÃ©rotÃ©es et drops restreints NOAD
+                        s'effectue exclusivement sous rÃ©serve de validation par notre atelier.
+                        Les adhÃ©rents enregistrÃ©s disposent d'un crÃ©neau prioritaire sÃ©curisÃ©
+                        par clÃ© cryptÃ©e.
                     </p>
 
                 </div>
@@ -89,7 +89,7 @@
                     </div>
 
                     <span class="widget-sub">
-                        VÉRIFICATION D'IDENTITÉ : CONFORME
+                        VÃ‰RIFICATION D'IDENTITÃ‰ : CONFORME
                     </span>
 
                 </div>
@@ -108,7 +108,7 @@
             <div class="alert-box alert-success font-mono">
 
                 <span class="dot-green">
-                    ✔
+                    âœ”
                 </span>
 
                 {{ session('success') }}
@@ -123,7 +123,7 @@
             <div class="alert-box alert-error font-mono">
 
                 <span class="dot-red">
-                    ✖
+                    âœ–
                 </span>
 
                 {{ session('error') }}
@@ -142,7 +142,7 @@
 
 
             {{-- =================================================
-                 04.1 COLONNE GAUCHE — FORMULAIRE
+                 04.1 COLONNE GAUCHE â€” FORMULAIRE
             ================================================== --}}
 
             <div class="wl-form-column">
@@ -163,7 +163,7 @@
                         </h2>
 
                         <span class="card-drop-tag">
-                            DROP ACTUEL & À VENIR
+                            DROP ACTUEL & Ã€ VENIR
                         </span>
 
                     </div>
@@ -209,12 +209,12 @@
                                             {{ old('drop_id') == $availableDrop->id ? 'selected' : '' }}
                                         >
                                             {{ strtoupper($availableDrop->code ?? 'DROP') }}
-                                            —
+                                            â€”
                                             {{ strtoupper($availableDrop->name) }}
                                             [OUVERTURE :
                                             {{ $availableDrop->release_date
                                                 ? $availableDrop->release_date->format('d.m.Y')
-                                                : 'À VENIR'
+                                                : 'Ã€ VENIR'
                                             }}]
                                         </option>
 
@@ -223,18 +223,18 @@
                                 @else
 
                                     <option value="2" selected>
-                                        DROP 02 — URBAN ARMOUR
-                                        [DÉCEMBRE 2026 // ESTIMÉ 250 UNITÉS]
+                                        DROP 02 â€” URBAN ARMOUR
+                                        [DÃ‰CEMBRE 2026 // ESTIMÃ‰ 250 UNITÃ‰S]
                                     </option>
 
                                     <option value="1">
-                                        DROP 01 — THE RESISTANCE
-                                        [SESSION LIVE // CLÔTURE IMMINENTE]
+                                        DROP 01 â€” THE RESISTANCE
+                                        [SESSION LIVE // CLÃ”TURE IMMINENTE]
                                     </option>
 
                                     <option value="3">
-                                        DROP 03 — CASUAL ARCHIVE
-                                        [FÉVRIER 2027 // INSCRIPTIONS PRÉ-TEST]
+                                        DROP 03 â€” CASUAL ARCHIVE
+                                        [FÃ‰VRIER 2027 // INSCRIPTIONS PRÃ‰-TEST]
                                     </option>
 
                                 @endif
@@ -256,7 +256,7 @@
                                     for="name"
                                     class="field-label font-mono"
                                 >
-                                    NOM COMPLET DE L'ADHÉRENT *
+                                    NOM COMPLET DE L'ADHÃ‰RENT *
                                 </label>
 
                                 <input
@@ -278,7 +278,7 @@
                                     for="email"
                                     class="field-label font-mono"
                                 >
-                                    ADRESSE EMAIL SÉCURISÉE *
+                                    ADRESSE EMAIL SÃ‰CURISÃ‰E *
                                 </label>
 
                                 <input
@@ -297,7 +297,7 @@
 
 
                         {{-- -----------------------------------------
-                             TÉLÉPHONE + WILAYA
+                             TÃ‰LÃ‰PHONE + WILAYA
                         ------------------------------------------ --}}
 
                         <div class="form-row-duo">
@@ -308,7 +308,7 @@
                                     for="phone"
                                     class="field-label font-mono"
                                 >
-                                    TÉLÉPHONE MOBILE (RÉCEPTION CLÉ SMS) *
+                                    TÃ‰LÃ‰PHONE MOBILE (RÃ‰CEPTION CLÃ‰ SMS) *
                                 </label>
 
                                 <input
@@ -341,47 +341,47 @@
                                 >
 
                                     <option value="">
-                                        Sélectionnez votre wilaya (58 wilayas)
+                                        SÃ©lectionnez votre wilaya (58 wilayas)
                                     </option>
 
                                     <option value="16 - Alger" selected>
-                                        16 — Alger
+                                        16 â€” Alger
                                     </option>
 
                                     <option value="31 - Oran">
-                                        31 — Oran
+                                        31 â€” Oran
                                     </option>
 
                                     <option value="25 - Constantine">
-                                        25 — Constantine
+                                        25 â€” Constantine
                                     </option>
 
-                                    <option value="06 - Béjaïa">
-                                        06 — Béjaïa
+                                    <option value="06 - BÃ©jaÃ¯a">
+                                        06 â€” BÃ©jaÃ¯a
                                     </option>
 
                                     <option value="15 - Tizi Ouzou">
-                                        15 — Tizi Ouzou
+                                        15 â€” Tizi Ouzou
                                     </option>
 
-                                    <option value="19 - Sétif">
-                                        19 — Sétif
+                                    <option value="19 - SÃ©tif">
+                                        19 â€” SÃ©tif
                                     </option>
 
                                     <option value="23 - Annaba">
-                                        23 — Annaba
+                                        23 â€” Annaba
                                     </option>
 
                                     <option value="09 - Blida">
-                                        09 — Blida
+                                        09 â€” Blida
                                     </option>
 
-                                    <option value="35 - Boumerdès">
-                                        35 — Boumerdès
+                                    <option value="35 - BoumerdÃ¨s">
+                                        35 â€” BoumerdÃ¨s
                                     </option>
 
                                     <option value="autre">
-                                        Autres wilayas (Réseau national)
+                                        Autres wilayas (RÃ©seau national)
                                     </option>
 
                                 </select>
@@ -398,7 +398,7 @@
                         <div class="form-field-group">
 
                             <label class="field-label font-mono">
-                                TAILLE DE PRÉDILECTION (ALLOCATION ESTIMÉE) *
+                                TAILLE DE PRÃ‰DILECTION (ALLOCATION ESTIMÃ‰E) *
                             </label>
 
                             <div class="size-selector-strip font-mono">
@@ -444,7 +444,7 @@
                                 id="motivation"
                                 name="motivation"
                                 rows="3"
-                                placeholder="Indiquez votre attachement aux pièces intemporelles NOAD ou vos précédentes acquisitions..."
+                                placeholder="Indiquez votre attachement aux piÃ¨ces intemporelles NOAD ou vos prÃ©cÃ©dentes acquisitions..."
                                 class="input-textarea font-mono"
                             >{{ old('motivation') }}</textarea>
 
@@ -469,10 +469,10 @@
                                 <span class="checkmark"></span>
 
                                 <span class="terms-text">
-                                    Je certifie l'authenticité de mes coordonnées.
-                                    Je reconnais que toute tentative de revente spéculative
-                                    entraînera la résiliation immédiate de ma clé d'accès
-                                    et l'exclusion définitive du registre NOAD.
+                                    Je certifie l'authenticitÃ© de mes coordonnÃ©es.
+                                    Je reconnais que toute tentative de revente spÃ©culative
+                                    entraÃ®nera la rÃ©siliation immÃ©diate de ma clÃ© d'accÃ¨s
+                                    et l'exclusion dÃ©finitive du registre NOAD.
                                 </span>
 
                             </label>
@@ -491,7 +491,7 @@
                             TRANSMETTRE LA CANDIDATURE
 
                             <span class="shield-glyph">
-                                🛡
+                                ðŸ›¡
                             </span>
 
                         </button>
@@ -504,7 +504,7 @@
 
 
             {{-- =================================================
-                 04.2 COLONNE DROITE — PROTOCOLE
+                 04.2 COLONNE DROITE â€” PROTOCOLE
             ================================================== --}}
 
             <div class="wl-info-column">
@@ -517,7 +517,7 @@
                     <div class="proto-top font-mono">
 
                         <span class="proto-kicker text-accent">
-                            ■ PROTOCOLE D'ADMISSION
+                            â–  PROTOCOLE D'ADMISSION
                         </span>
 
                         <span class="proto-version">
@@ -535,7 +535,7 @@
                     <div class="proto-steps-list">
 
 
-                        {{-- ÉTAPE 01 --}}
+                        {{-- Ã‰TAPE 01 --}}
 
                         <div class="proto-step-item">
 
@@ -550,8 +550,8 @@
                                 </h4>
 
                                 <p class="step-txt">
-                                    Votre profil est examiné par l'équipe d'attribution
-                                    afin d'éliminer les scripts automatisés et faux comptes.
+                                    Votre profil est examinÃ© par l'Ã©quipe d'attribution
+                                    afin d'Ã©liminer les scripts automatisÃ©s et faux comptes.
                                 </p>
 
                             </div>
@@ -559,7 +559,7 @@
                         </div>
 
 
-                        {{-- ÉTAPE 02 --}}
+                        {{-- Ã‰TAPE 02 --}}
 
                         <div class="proto-step-item">
 
@@ -570,11 +570,11 @@
                             <div class="step-body">
 
                                 <h4 class="step-head font-mono">
-                                    RÉCEPTION DE LA CLÉ UNIQUE
+                                    RÃ‰CEPTION DE LA CLÃ‰ UNIQUE
                                 </h4>
 
                                 <p class="step-txt">
-                                    Si votre demande est retenue, vous recevez un token chiffré
+                                    Si votre demande est retenue, vous recevez un token chiffrÃ©
                                     par SMS et email 2 heures avant le drop public.
                                 </p>
 
@@ -583,7 +583,7 @@
                         </div>
 
 
-                        {{-- ÉTAPE 03 --}}
+                        {{-- Ã‰TAPE 03 --}}
 
                         <div class="proto-step-item">
 
@@ -594,12 +594,12 @@
                             <div class="step-body">
 
                                 <h4 class="step-head font-mono">
-                                    SESSION PRIVÉE DE COMMANDE
+                                    SESSION PRIVÃ‰E DE COMMANDE
                                 </h4>
 
                                 <p class="step-txt">
-                                    La clé vous ouvre l'accès direct aux pièces numérotées,
-                                    avec paiement en DA à la livraison sur 58 Wilayas.
+                                    La clÃ© vous ouvre l'accÃ¨s direct aux piÃ¨ces numÃ©rotÃ©es,
+                                    avec paiement en DA Ã  la livraison sur 58 Wilayas.
                                 </p>
 
                             </div>
@@ -614,7 +614,7 @@
                     <div class="anti-bot-pledge font-mono">
 
                         <div class="pledge-icon">
-                            ⚙
+                            âš™
                         </div>
 
                         <div class="pledge-text">
@@ -625,8 +625,8 @@
 
                             <br>
 
-                            « DEFEND YOUR PRINCIPLE » —
-                            Zéro passe-droit, zéro réassortiment sauvage.
+                            Â« DEFEND YOUR PRINCIPLE Â» â€”
+                            ZÃ©ro passe-droit, zÃ©ro rÃ©assortiment sauvage.
 
                         </div>
 
@@ -640,11 +640,11 @@
                 <div class="support-card font-mono">
 
                     <span class="support-tag">
-                        BESOIN D'ASSISTANCE SUR VOTRE CLÉ ?
+                        BESOIN D'ASSISTANCE SUR VOTRE CLÃ‰ ?
                     </span>
 
                     <p class="support-p">
-                        Un problème avec votre validation ou votre numéro de téléphone ?
+                        Un problÃ¨me avec votre validation ou votre numÃ©ro de tÃ©lÃ©phone ?
                         Contactez le bureau d'admission NOAD.
                     </p>
 
@@ -652,7 +652,7 @@
                         href="{{ route('contact') }}"
                         class="support-link"
                     >
-                        CONTACTER LE SUPPORT WHITELIST →
+                        CONTACTER LE SUPPORT WHITELIST â†’
                     </a>
 
                 </div>
@@ -677,14 +677,14 @@
                     </span>
 
                     <h2 class="hist-title">
-                        MES CANDIDATURES & ACCÈS ATTRIBUÉS
+                        MES CANDIDATURES & ACCÃˆS ATTRIBUÃ‰S
                     </h2>
 
                 </div>
 
                 <div class="hist-right">
                     <span>
-                        REGISTRE EN TEMPS RÉEL
+                        REGISTRE EN TEMPS RÃ‰EL
                     </span>
                 </div>
 
@@ -698,11 +698,11 @@
                     <thead>
 
                         <tr>
-                            <th>RÉFÉRENCE DROP</th>
+                            <th>RÃ‰FÃ‰RENCE DROP</th>
                             <th>DATE SOUMISSION</th>
                             <th>STATUT ADMISSION</th>
-                            <th>CLÉ CRYPTÉE ATTRIBUÉE</th>
-                            <th>FENÊTRE PRIORITAIRE</th>
+                            <th>CLÃ‰ CRYPTÃ‰E ATTRIBUÃ‰E</th>
+                            <th>FENÃŠTRE PRIORITAIRE</th>
                             <th class="text-right">ACTION</th>
                         </tr>
 
@@ -732,7 +732,7 @@
 
                                     <td>
                                         {{ $app->created_at
-                                            ? $app->created_at->format('d.m.Y — H:i')
+                                            ? $app->created_at->format('d.m.Y â€” H:i')
                                             : '14.09.2026'
                                         }}
                                     </td>
@@ -743,19 +743,19 @@
                                         @if($app->status === 'approved')
 
                                             <span class="status-badge badge-approved">
-                                                ● APPROUVÉE
+                                                â— APPROUVÃ‰E
                                             </span>
 
                                         @elseif($app->status === 'pending')
 
                                             <span class="status-badge badge-pending">
-                                                ● EN REVUE
+                                                â— EN REVUE
                                             </span>
 
                                         @else
 
                                             <span class="status-badge badge-closed">
-                                                ✕ CLÔTURÉE
+                                                âœ• CLÃ”TURÃ‰E
                                             </span>
 
                                         @endif
@@ -793,7 +793,7 @@
                                         @else
 
                                             <span class="text-muted">
-                                                COMMUNIQUÉ PAR SMS
+                                                COMMUNIQUÃ‰ PAR SMS
                                             </span>
 
                                         @endif
@@ -809,13 +809,13 @@
                                                 href="{{ route('drops.show', $app->drop_id) }}"
                                                 class="btn-table-action"
                                             >
-                                                ACCÉDER →
+                                                ACCÃ‰DER â†’
                                             </a>
 
                                         @else
 
                                             <span class="text-muted">
-                                                —
+                                                â€”
                                             </span>
 
                                         @endif
@@ -830,7 +830,7 @@
 
 
                             {{-- =====================================
-                                 FALLBACK / DONNÉES DE DÉMONSTRATION
+                                 FALLBACK / DONNÃ‰ES DE DÃ‰MONSTRATION
                             ====================================== --}}
 
 
@@ -841,23 +841,23 @@
                                 <td>
 
                                     <div class="drop-cell-title font-bold">
-                                        DROP 01 — THE RESISTANCE
+                                        DROP 01 â€” THE RESISTANCE
                                     </div>
 
                                     <div class="drop-cell-sub">
-                                        SERIES // 01 • AUTUMN 26
+                                        SERIES // 01 â€¢ AUTUMN 26
                                     </div>
 
                                 </td>
 
                                 <td>
-                                    14.09.2026 — 11:24
+                                    14.09.2026 â€” 11:24
                                 </td>
 
                                 <td>
 
                                     <span class="status-badge badge-approved">
-                                        ● APPROUVÉE
+                                        â— APPROUVÃ‰E
                                     </span>
 
                                 </td>
@@ -884,7 +884,7 @@
                                         href="{{ route('drops.show', 1) }}"
                                         class="btn-table-action"
                                     >
-                                        ACCÉDER →
+                                        ACCÃ‰DER â†’
                                     </a>
 
                                 </td>
@@ -899,23 +899,23 @@
                                 <td>
 
                                     <div class="drop-cell-title font-bold">
-                                        DROP 02 — URBAN ARMOUR
+                                        DROP 02 â€” URBAN ARMOUR
                                     </div>
 
                                     <div class="drop-cell-sub">
-                                        SERIES // 02 • WINTER 26
+                                        SERIES // 02 â€¢ WINTER 26
                                     </div>
 
                                 </td>
 
                                 <td>
-                                    Hier — 19:40
+                                    Hier â€” 19:40
                                 </td>
 
                                 <td>
 
                                     <span class="status-badge badge-pending">
-                                        ● EN COURS DE REVUE
+                                        â— EN COURS DE REVUE
                                     </span>
 
                                 </td>
@@ -923,7 +923,7 @@
                                 <td>
 
                                     <span class="text-muted">
-                                        GÉNÉRATION SOUS 24H
+                                        GÃ‰NÃ‰RATION SOUS 24H
                                     </span>
 
                                 </td>
@@ -931,7 +931,7 @@
                                 <td>
 
                                     <span class="text-muted">
-                                        OUVERTURE DÉCEMBRE
+                                        OUVERTURE DÃ‰CEMBRE
                                     </span>
 
                                 </td>
@@ -954,7 +954,7 @@
                                 <td>
 
                                     <div class="drop-cell-title font-bold">
-                                        CAPSULE 0.5 — DERBY NOIR
+                                        CAPSULE 0.5 â€” DERBY NOIR
                                     </div>
 
                                     <div class="drop-cell-sub">
@@ -970,7 +970,7 @@
                                 <td>
 
                                     <span class="status-badge badge-closed">
-                                        ✕ CLÔTURÉE
+                                        âœ• CLÃ”TURÃ‰E
                                     </span>
 
                                 </td>
@@ -978,7 +978,7 @@
                                 <td>
 
                                     <span class="text-muted">
-                                        SESSION TERMINÉE
+                                        SESSION TERMINÃ‰E
                                     </span>
 
                                 </td>
@@ -994,7 +994,7 @@
                                 <td class="text-right">
 
                                     <span class="text-muted">
-                                        ARCHIVÉ
+                                        ARCHIVÃ‰
                                     </span>
 
                                 </td>
@@ -1014,203 +1014,12 @@
     </div>
 
 
-    {{-- =========================================================
-         06. FOOTER GLOBAL NOAD
-    ========================================================== --}}
-
-    <footer class="noad-wl-footer">
-
-        <div class="container-wl">
-
-            {{-- FOOTER TOP --}}
-
-            <div class="footer-top-split">
-
-
-                {{-- IDENTITÉ NOAD --}}
-
-                <div class="footer-brand font-mono">
-
-                    <div class="brand-monogram">
-
-                        <span>NO</span>
-                        <span>AD</span>
-
-                    </div>
-
-                    <div class="brand-copy">
-
-                        <span class="b-name">
-                            NOAD
-                        </span>
-
-                        <span class="b-sub">
-                            NO ADVANTAGE
-                        </span>
-
-                        <span class="b-slogan text-accent">
-                            DEFEND YOUR PRINCIPLES
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                {{-- NEWSLETTER --}}
-
-                <div class="footer-news">
-
-                    <span class="news-title font-mono">
-                        REJOIGNEZ LA COMMUNAUTÉ
-                    </span>
-
-                    <p class="news-desc">
-                        Recevez les notifications officielles d'ouverture
-                        de registre Whitelist.
-                    </p>
-
-                    @if(session('newsletter_status'))
-                        <p class="news-desc" role="status">
-                            {{ session('newsletter_status') }}
-                        </p>
-                    @endif
-
-                    @error('email')
-                        <p class="news-desc" role="alert">{{ $message }}</p>
-                    @enderror
-
-                    <form
-                        action="{{ route('newsletter.subscribe') }}"
-                        method="POST"
-                        class="news-form-bar"
-                    >
-
-                        @csrf
-
-                        <input
-                            type="email"
-                            name="email"
-                            value="{{ old('email') }}"
-                            placeholder="Votre adresse e-mail"
-                            required
-                            class="input-news-text font-mono"
-                        >
-
-                        <button
-                            type="submit"
-                            class="btn-news-submit font-mono"
-                        >
-                            →
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-
-            {{-- NAVIGATION FOOTER --}}
-
-            <nav class="footer-nav-row font-mono">
-
-                <a href="{{ route('shop.index') }}">
-                    BOUTIQUE
-                </a>
-
-                <a href="{{ route('drops.index') }}">
-                    DROPS
-                </a>
-
-                <a href="{{ route('collections.index') }}">
-                    COLLECTIONS
-                </a>
-
-                <a href="{{ route('journal.index') }}">
-                    JOURNAL
-                </a>
-
-                <a href="{{ route('about') }}">
-                    À PROPOS
-                </a>
-
-                <a href="{{ route('contact') }}">
-                    CONTACT
-                </a>
-
-            </nav>
-
-
-            {{-- LEGAL + SOCIAL --}}
-
-            <div class="footer-bottom-legal font-mono">
-
-                <div class="legal-links">
-
-                    <a href="{{ route('shipping') }}">
-                        LIVRAISON 58 WILAYAS
-                    </a>
-
-                    <span class="sep">/</span>
-
-                    <a href="{{ route('returns') }}">
-                        RETOURS
-                    </a>
-
-                    <span class="sep">/</span>
-
-                    <a href="{{ route('faq') }}">
-                        FAQ WHITELIST
-                    </a>
-
-                    <span class="sep">/</span>
-
-                    <a href="{{ route('cgv') }}">
-                        CGV
-                    </a>
-
-                    <span class="sep">/</span>
-
-                    <a href="{{ route('legal') }}">
-                        MENTIONS LÉGALES
-                    </a>
-
-                </div>
-
-
-                <div class="social-links">
-
-                    <a href="#">
-                        INSTAGRAM
-                    </a>
-
-                    <a href="#">
-                        TIKTOK
-                    </a>
-
-                    <a href="#">
-                        YOUTUBE
-                    </a>
-
-                    <a href="#">
-                        X
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </footer>
-
 </div>
 
 
 {{-- =============================================================
      07. STYLESHEET
-     NOAD WHITELIST REGISTRATION — TERRACE BRUTALISM
+     NOAD WHITELIST REGISTRATION â€” TERRACE BRUTALISM
 ============================================================= --}}
 
 <style>
@@ -1526,7 +1335,7 @@
 
 
 /* ================================================================
-   07. SÉLECTEUR DE TAILLE
+   07. SÃ‰LECTEUR DE TAILLE
 ================================================================ */
 
 .size-selector-strip {
@@ -2034,7 +1843,7 @@
 
 
 /* ================================================================
-   17. LEGAL + RÉSEAUX SOCIAUX
+   17. LEGAL + RÃ‰SEAUX SOCIAUX
 ================================================================ */
 
 .footer-bottom-legal {
@@ -2065,7 +1874,7 @@
 
 
 /* ================================================================
-   18. RESPONSIVE — TABLET
+   18. RESPONSIVE â€” TABLET
 ================================================================ */
 
 @media (max-width: 1024px) {
@@ -2078,7 +1887,7 @@
 
 
 /* ================================================================
-   19. RESPONSIVE — MOBILE
+   19. RESPONSIVE â€” MOBILE
 ================================================================ */
 
 @media (max-width: 680px) {
@@ -2124,7 +1933,7 @@
 
 
 /* ================================================================
-   20. RESPONSIVE — PETIT MOBILE
+   20. RESPONSIVE â€” PETIT MOBILE
 ================================================================ */
 
 @media (max-width: 480px) {

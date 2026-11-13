@@ -1,7 +1,7 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
-@section('title', 'NOAD — Vêtements et drops en édition limitée')
-@section('meta_description', 'Découvrez les pièces NOAD et les prochains drops disponibles en Algérie.')
+@section('title', 'NOAD â€” VÃªtements et drops en Ã©dition limitÃ©e')
+@section('meta_description', 'DÃ©couvrez les piÃ¨ces NOAD et les prochains drops disponibles en AlgÃ©rie.')
 
 @section('content')
 
@@ -32,7 +32,7 @@
 
             <p class="hero-lead-text">
                 Plus qu'un style. Une vision.
-                Des pièces pour ceux qui ne suivent pas.
+                Des piÃ¨ces pour ceux qui ne suivent pas.
             </p>
 
             <div class="hero-cta-row">
@@ -40,8 +40,8 @@
                     <a href="{{ route('shop.index') }}"
                     class="btn-hero-cta font-mono"
                 >
-                    DÉCOUVRIR LA COLLECTION
-                    <span class="arrow">→</span>
+                    DÃ‰COUVRIR LA COLLECTION
+                    <span class="arrow">â†’</span>
                 </a>
             </div>
 
@@ -56,7 +56,7 @@
             </div>
 
             <div class="hero-scroll-indicator">
-                <span class="scroll-arrow">↑</span>
+                <span class="scroll-arrow">â†‘</span>
                 SCROLL
             </div>
 
@@ -66,8 +66,8 @@
 
 
     {{-- =========================================================
-         02. DERNIÈRE COLLECTION
-         DONNÉES : $newProducts
+         02. DERNIÃˆRE COLLECTION
+         DONNÃ‰ES : $newProducts
     ========================================================== --}}
 
     @if(isset($newProducts) && $newProducts->isNotEmpty())
@@ -83,7 +83,7 @@
                     <div class="collection-intro-col">
 
                         <span class="section-kicker font-mono">
-                            DERNIÈRE COLLECTION
+                            DERNIÃˆRE COLLECTION
                             <span class="rule-line"></span>
                         </span>
 
@@ -93,8 +93,8 @@
                         </h2>
 
                         <p class="collection-subtext">
-                            Découvrez les dernières pièces ajoutées
-                            à l'univers NOAD.
+                            DÃ©couvrez les derniÃ¨res piÃ¨ces ajoutÃ©es
+                            Ã  l'univers NOAD.
                         </p>
 
                         
@@ -102,7 +102,7 @@
                             class="link-editorial font-mono"
                         >
                             VOIR LA COLLECTION
-                            <span class="arrow">→</span>
+                            <span class="arrow">â†’</span>
                         </a>
 
                     </div>
@@ -181,14 +181,14 @@
         $homeDrop = $activeDrop ?? $upcomingDrop ?? null;
         $isUpcoming = false;
         $countdownTarget = null;
-        $countdownLabel = 'COMPTE À REBOURS';
+        $countdownLabel = 'COMPTE Ã€ REBOURS';
         $countdownStatus = 'LIVE SERVER';
 
         if ($homeDrop) {
             $isUpcoming = $homeDrop->start_date && $homeDrop->start_date->isFuture();
             $countdownTarget = $isUpcoming ? $homeDrop->start_date : $homeDrop->end_date;
-            $countdownLabel = $isUpcoming ? 'OUVERTURE DU DROP DANS' : ($homeDrop->isActive() ? 'CLÔTURE DU DROP DANS' : 'SESSION TERMINÉE');
-            $countdownStatus = $isUpcoming ? 'INSCRIPTION WHITELIST EN COURS' : ($homeDrop->isActive() ? 'DROP EN DIRECT // ACHATS OUVERTS' : 'SESSION CLÔTURÉE');
+            $countdownLabel = $isUpcoming ? 'OUVERTURE DU DROP DANS' : ($homeDrop->isActive() ? 'CLÃ”TURE DU DROP DANS' : 'SESSION TERMINÃ‰E');
+            $countdownStatus = $isUpcoming ? 'INSCRIPTION WHITELIST EN COURS' : ($homeDrop->isActive() ? 'DROP EN DIRECT // ACHATS OUVERTS' : 'SESSION CLÃ”TURÃ‰E');
         }
     @endphp
 
@@ -205,7 +205,7 @@
                     <div class="drop-info-col">
 
                         <span class="drop-badge font-mono">
-                            <span class="dot-red-sq">■</span>
+                            <span class="dot-red-sq">â– </span>
                             NEXT DROP
                         </span>
 
@@ -223,14 +223,14 @@
 
                             @if($homeDrop->start_date)
                                 <div class="meta-item">
-                                    <span class="glyph">📅</span>
-                                    {{ $homeDrop->start_date->format('d.m.Y — H:i') }}
+                                    <span class="glyph">ðŸ“…</span>
+                                    {{ $homeDrop->start_date->format('d.m.Y â€” H:i') }}
                                 </div>
                             @endif
 
                             @if($homeDrop->is_whitelist_only ?? false)
                                 <div class="meta-item">
-                                    <span class="glyph">🔒</span>
+                                    <span class="glyph">ðŸ”’</span>
                                     WHITELIST ONLY
                                 </div>
                             @endif
@@ -245,7 +245,7 @@
                                     class="btn-request-access font-mono"
                                 >
                                     REQUEST ACCESS
-                                    <span class="arrow">→</span>
+                                    <span class="arrow">â†’</span>
                                 </a>
                             @endif
 
@@ -277,9 +277,9 @@
                         {{--
 
                             IMPORTANT :
-                            Le countdown est piloté par end_date.
+                            Le countdown est pilotÃ© par end_date.
 
-                            data-end contient la date réelle du Drop.
+                            data-end contient la date rÃ©elle du Drop.
                             Le JS lit cette valeur et calcule
                             automatiquement le temps restant.
 
@@ -357,7 +357,7 @@
                                 class="hud-status"
                                 data-countdown-status
                             >
-                                <span class="dot-red-pulse">●</span>
+                                <span class="dot-red-pulse">â—</span>
                                 <span class="status-text">{{ $countdownStatus }}</span>
                             </div>
 
@@ -381,7 +381,7 @@
         <div class="container-home">
             <div class="brand-showcase-box">
                 <div class="brand-showcase-meta font-mono">
-                    <span class="dot-red">■</span>
+                    <span class="dot-red">â– </span>
                     SYS.BRAND // ARCHIVE & MANIFESTE VISUEL
                     <span class="rule-line"></span>
                 </div>
@@ -392,14 +392,14 @@
                     @elseif(file_exists(public_path('images/brand/noad-brand-mockup.jpg')))
                         <img src="{{ asset('images/brand/noad-brand-mockup.jpg') }}" alt="NOAD Brand Mockup" class="brand-mockup-img">
                     @else
-                        {{-- CADRE RÉSERVÉ À VOTRE MAQUETTE --}}
+                        {{-- CADRE RÃ‰SERVÃ‰ Ã€ VOTRE MAQUETTE --}}
                         <div class="brand-mockup-placeholder">
                             <div class="placeholder-grid-lines"></div>
                             <div class="placeholder-inner">
-                                <span class="placeholder-tag font-mono">CADRE RÉSERVÉ // MAQUETTE OFFICIELLE NOAD</span>
+                                <span class="placeholder-tag font-mono">CADRE RÃ‰SERVÃ‰ // MAQUETTE OFFICIELLE NOAD</span>
                                 <h3 class="placeholder-title">DEFEND YOUR PRINCIPLES</h3>
                                 <p class="placeholder-desc">
-                                    Déposez votre maquette dans <code class="font-mono">public/images/brand/noad-brand-mockup.png</code>
+                                    DÃ©posez votre maquette dans <code class="font-mono">public/images/brand/noad-brand-mockup.png</code>
                                     pour afficher ici le visuel de la marque.
                                 </p>
                             </div>
@@ -440,7 +440,7 @@
                 @if(Route::has('journal.index'))
                     <a href="{{ route('journal.index') }}" class="journal-top-link font-mono">
                         VOIR TOUS LES ARTICLES
-                        <span class="arrow">→</span>
+                        <span class="arrow">â†’</span>
                     </a>
                 @endif
 
@@ -476,7 +476,7 @@
                         @if(Route::has('journal.show'))
                             <a href="{{ route('journal.show', 1) }}" class="post-link font-mono">
                                 READ MORE
-                                <span class="arrow">→</span>
+                                <span class="arrow">â†’</span>
                             </a>
                         @endif
 
@@ -513,7 +513,7 @@
                         @if(Route::has('journal.show'))
                             <a href="{{ route('journal.show', 2) }}" class="post-link font-mono">
                                 READ MORE
-                                <span class="arrow">→</span>
+                                <span class="arrow">â†’</span>
                             </a>
                         @endif
 
@@ -549,7 +549,7 @@
                         @if(Route::has('journal.show'))
                             <a href="{{ route('journal.show', 3) }}" class="post-link font-mono">
                                 READ MORE
-                                <span class="arrow">→</span>
+                                <span class="arrow">â†’</span>
                             </a>
                         @endif
 
@@ -584,7 +584,7 @@
                         </span>
 
                         <p class="essentials-sub">
-                            Les pièces intemporelles de la collection.
+                            Les piÃ¨ces intemporelles de la collection.
                         </p>
 
                     </div>
@@ -594,7 +594,7 @@
                         class="link-all font-mono"
                     >
                         VOIR TOUT
-                        <span class="arrow">→</span>
+                        <span class="arrow">â†’</span>
                     </a>
 
                 </div>
@@ -684,7 +684,7 @@
                                     class="craft-link"
                                 >
                                     EN SAVOIR PLUS
-                                    <span class="arrow">→</span>
+                                    <span class="arrow">â†’</span>
                                 </a>
 
                             @endif
@@ -702,176 +702,11 @@
     @endif
 
 
-    {{-- =========================================================
-         06. FOOTER
-         UNIQUEMENT AVEC LES ROUTES RÉELLES
-    ========================================================== --}}
-
-    <footer class="noad-home-footer">
-
-        <div class="container-home">
-
-            <div class="footer-top-row">
-
-                <div class="brand-lockup">
-
-                    <div class="noad-logo-monogram font-mono">
-                        <span>NO</span>
-                        <span>AD</span>
-                    </div>
-
-                    <div class="brand-headings">
-
-                        <span class="brand-title">
-                            NOAD
-                        </span>
-
-                        <span class="brand-sub">
-                            NO ADVANTAGE
-                        </span>
-
-                        <span class="brand-slogan font-mono">
-                            DEFEND YOUR PRINCIPLES
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                @if(Route::has('newsletter.subscribe'))
-
-                    <div class="newsletter-block">
-
-                        <span class="newsletter-title font-mono">
-                            REJOIGNEZ LA COMMUNAUTÉ
-                        </span>
-
-                        <p class="newsletter-desc">
-                            Recevez les prochaines sorties,
-                            drops et actualités NOAD.
-                        </p>
-
-                        @if(session('newsletter_status'))
-                            <p class="newsletter-desc" role="status">
-                                {{ session('newsletter_status') }}
-                            </p>
-                        @endif
-
-                        @error('email')
-                            <p class="newsletter-desc" role="alert">{{ $message }}</p>
-                        @enderror
-
-                        <form
-                            action="{{ route('newsletter.subscribe') }}"
-                            method="POST"
-                            class="newsletter-form-inline"
-                        >
-
-                            @csrf
-
-                            <input
-                                type="email"
-                                name="email"
-                                value="{{ old('email') }}"
-                                placeholder="Votre adresse e-mail"
-                                required
-                                class="input-news font-mono"
-                            >
-
-                            <button
-                                type="submit"
-                                class="btn-news-submit font-mono"
-                            >
-                                →
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                @endif
-
-            </div>
-
-
-            {{-- Navigation réelle uniquement --}}
-
-            <nav class="footer-main-nav font-mono">
-
-                <a href="{{ route('shop.index') }}">
-                    BOUTIQUE
-                </a>
-
-                <a href="{{ route('drops.index') }}">
-                    DROPS
-                </a>
-
-                @if(Route::has('whitelist.index'))
-
-                    <a href="{{ route('whitelist.index') }}">
-                        WHITELIST
-                    </a>
-
-                @endif
-
-            </nav>
-
-
-            {{-- Footer inférieur --}}
-
-            <div class="footer-bottom-bar font-mono">
-
-                <div class="legal-links">
-
-                    {{--
-
-                        Les anciennes routes :
-                        shipping
-                        returns
-                        faq
-                        cgv
-                        legal
-                        privacy
-
-                        sont volontairement retirées ici tant qu'elles
-                        n'existent pas réellement dans routes/web.php.
-
-                    --}}
-
-                </div>
-
-                <div class="social-links">
-
-                    <a href="#">
-                        INSTAGRAM
-                    </a>
-
-                    <a href="#">
-                        TIKTOK
-                    </a>
-
-                    <a href="#">
-                        YOUTUBE
-                    </a>
-
-                    <a href="#">
-                        X
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </footer>
-
 </div>
 
 
 {{-- =============================================================
-     COUNTDOWN — DROP
+     COUNTDOWN â€” DROP
      SOURCE : data-end
 ============================================================= --}}
 
@@ -932,7 +767,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (statusElement) {
 
                 statusElement.innerHTML = `
-                    <span class="dot-red-pulse">●</span>
+                    <span class="dot-red-pulse">â—</span>
                     DROP CLOSED
                 `;
 
@@ -996,7 +831,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 {{-- =============================================================
-     NOAD HOME — STYLES
+     NOAD HOME â€” STYLES
 ============================================================= --}}
 
 <style>

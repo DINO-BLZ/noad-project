@@ -1,14 +1,14 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
-@section('title', 'Drops NOAD — Éditions limitées')
-@section('meta_description', 'Consultez les drops NOAD, leurs périodes et les pièces actuellement disponibles.')
+@section('title', 'Drops NOAD â€” Ã‰ditions limitÃ©es')
+@section('meta_description', 'Consultez les drops NOAD, leurs pÃ©riodes et les piÃ¨ces actuellement disponibles.')
 
 @section('content')
 
 @php
     /*
     |--------------------------------------------------------------------------
-    | DONNÉES DYNAMIQUES
+    | DONNÃ‰ES DYNAMIQUES
     |--------------------------------------------------------------------------
     */
 
@@ -34,10 +34,10 @@
 
     /*
     |--------------------------------------------------------------------------
-    | PREMIER DROP À METTRE EN AVANT
+    | PREMIER DROP Ã€ METTRE EN AVANT
     |--------------------------------------------------------------------------
     |
-    | Priorité :
+    | PrioritÃ© :
     | 1. Premier drop actif
     | 2. Sinon premier drop disponible
     |
@@ -50,7 +50,7 @@
 <div class="noad-calendar-drops-page">
 
     {{-- =========================================================
-         01. BARRE TECHNIQUE SUPÉRIEURE
+         01. BARRE TECHNIQUE SUPÃ‰RIEURE
     ========================================================== --}}
 
     <div class="tech-top-bar">
@@ -60,7 +60,7 @@
             <div class="tech-left">
 
                 <span class="dot-red-sq">
-                    ■
+                    â– 
                 </span>
 
                 <span class="font-mono">
@@ -76,7 +76,7 @@
                 </span>
 
                 <span class="meta-sep">
-                    •
+                    â€¢
                 </span>
 
                 <span class="text-accent font-bold">
@@ -91,7 +91,7 @@
 
 
     {{-- =========================================================
-         02. EN-TÊTE
+         02. EN-TÃŠTE
     ========================================================== --}}
 
     <div class="container-custom">
@@ -117,7 +117,7 @@
                 </span>
 
                 <span class="active">
-                    CALENDRIER STRATÉGIQUE
+                    CALENDRIER STRATÃ‰GIQUE
                 </span>
 
                 <span class="tag-meta">
@@ -136,8 +136,8 @@
                     </h1>
 
                     <p class="main-lead">
-                        Éditions numérotées, pièces restreintes et manifestes
-                        vestimentaires. L'accès anticipé requiert une validation whitelist.
+                        Ã‰ditions numÃ©rotÃ©es, piÃ¨ces restreintes et manifestes
+                        vestimentaires. L'accÃ¨s anticipÃ© requiert une validation whitelist.
                     </p>
 
                 </div>
@@ -170,7 +170,7 @@
                         class="btn-filter"
                         data-filter="upcoming"
                     >
-                        À VENIR [{{ str_pad($upcomingDropsCount, 2, '0', STR_PAD_LEFT) }}]
+                        Ã€ VENIR [{{ str_pad($upcomingDropsCount, 2, '0', STR_PAD_LEFT) }}]
                     </button>
 
                     <button
@@ -203,8 +203,8 @@
 
                     $statusLabel = match ($dropStatus) {
                         'active' => 'EN COURS',
-                        'upcoming' => 'À VENIR',
-                        'ended' => 'ARCHIVÉ',
+                        'upcoming' => 'Ã€ VENIR',
+                        'ended' => 'ARCHIVÃ‰',
                         default => strtoupper($dropStatus),
                     };
 
@@ -257,7 +257,7 @@
                                 <span class="badge-live-pulse {{ $statusClass }}">
 
                                     <span class="pulse-dot">
-                                        ●
+                                        â—
                                     </span>
 
                                     {{ $statusLabel }}
@@ -333,7 +333,7 @@
                             </div>
 
 
-                            {{-- TÉLÉMÉTRIE --}}
+                            {{-- TÃ‰LÃ‰MÃ‰TRIE --}}
 
                             <div class="allocation-tracker">
 
@@ -342,7 +342,7 @@
                                     <span class="tracker-title">
 
                                         <span class="glyph-box">
-                                            ▤
+                                            â–¤
                                         </span>
 
                                         STATUT DU DROP
@@ -384,15 +384,15 @@
                                         @if($startDate)
                                             {{ $startDate->format('d.m.Y') }}
                                         @else
-                                            DATE À VENIR
+                                            DATE Ã€ VENIR
                                         @endif
 
-                                        —
+                                        â€”
 
                                         @if($endDate)
                                             {{ $endDate->format('d.m.Y') }}
                                         @else
-                                            —
+                                            â€”
                                         @endif
 
                                     </span>
@@ -417,7 +417,7 @@
                                 <div class="piece-box">
 
                                     <span class="piece-type font-mono">
-                                        ÉTAT
+                                        Ã‰TAT
                                     </span>
 
                                     <h4 class="piece-name">
@@ -435,7 +435,7 @@
                                 <div class="piece-box">
 
                                     <span class="piece-type font-mono">
-                                        PÉRIODE
+                                        PÃ‰RIODE
                                     </span>
 
                                     <h4 class="piece-name">
@@ -443,17 +443,17 @@
                                         @if($startDate && $endDate)
 
                                             {{ $startDate->format('d.m.Y') }}
-                                            —
+                                            â€”
                                             {{ $endDate->format('d.m.Y') }}
 
                                         @elseif($startDate)
 
-                                            À PARTIR DU
+                                            Ã€ PARTIR DU
                                             {{ $startDate->format('d.m.Y') }}
 
                                         @else
 
-                                            DATE À VENIR
+                                            DATE Ã€ VENIR
 
                                         @endif
 
@@ -477,10 +477,10 @@
                                     class="btn-cta-primary font-mono"
                                 >
 
-                                    ACCÉDER AU DROP
+                                    ACCÃ‰DER AU DROP
 
                                     <span class="arrow-glyph">
-                                        →
+                                        â†’
                                     </span>
 
                                 </a>
@@ -490,10 +490,10 @@
                                     class="btn-cta-ghost font-mono"
                                 >
 
-                                    VOIR LES DÉTAILS
+                                    VOIR LES DÃ‰TAILS
 
                                     <span class="glyph-doc">
-                                        ↗
+                                        â†—
                                     </span>
 
                                 </a>
@@ -548,17 +548,17 @@
                                 @if($startDate && $endDate)
 
                                     {{ $startDate->format('d.m.Y') }}
-                                    —
+                                    â€”
                                     {{ $endDate->format('d.m.Y') }}
 
                                 @elseif($startDate)
 
-                                    À PARTIR DU
+                                    Ã€ PARTIR DU
                                     {{ $startDate->format('d.m.Y') }}
 
                                 @else
 
-                                    DATE À VENIR
+                                    DATE Ã€ VENIR
 
                                 @endif
 
@@ -623,9 +623,9 @@
 
                                 <p class="upcoming-desc">
 
-                                    Édition NOAD numérotée.
-                                    Consultez la fiche du drop pour découvrir
-                                    les pièces disponibles et les conditions d'accès.
+                                    Ã‰dition NOAD numÃ©rotÃ©e.
+                                    Consultez la fiche du drop pour dÃ©couvrir
+                                    les piÃ¨ces disponibles et les conditions d'accÃ¨s.
 
                                 </p>
 
@@ -667,7 +667,7 @@
                                     </span>
 
                                     <span class="spec-v">
-                                        {{ $drop->code ?? '—' }}
+                                        {{ $drop->code ?? 'â€”' }}
                                     </span>
 
                                 </div>
@@ -683,7 +683,7 @@
                                 VOIR LE DROP
 
                                 <span class="shield-glyph">
-                                    →
+                                    â†’
                                 </span>
 
                             </a>
@@ -711,7 +711,7 @@
                     </h2>
 
                     <p>
-                        Aucun drop n'est actuellement enregistré
+                        Aucun drop n'est actuellement enregistrÃ©
                         dans le calendrier NOAD.
                     </p>
 
@@ -723,7 +723,7 @@
 
 
         {{-- =========================================================
-             04. LES 3 ENGAGEMENTS OPÉRATIONNELS
+             04. LES 3 ENGAGEMENTS OPÃ‰RATIONNELS
         ========================================================== --}}
 
         <div class="commitments-strip">
@@ -737,12 +737,12 @@
                 <div class="commit-body">
 
                     <h5 class="commit-title font-mono">
-                        CANDIDATURE VÉRIFIÉE
+                        CANDIDATURE VÃ‰RIFIÃ‰E
                     </h5>
 
                     <p class="commit-desc">
-                        Les accès anticipés sont réservés aux utilisateurs
-                        autorisés selon les conditions du drop.
+                        Les accÃ¨s anticipÃ©s sont rÃ©servÃ©s aux utilisateurs
+                        autorisÃ©s selon les conditions du drop.
                     </p>
 
                 </div>
@@ -759,11 +759,11 @@
                 <div class="commit-body">
 
                     <h5 class="commit-title font-mono">
-                        FENÊTRE PRIORITAIRE
+                        FENÃŠTRE PRIORITAIRE
                     </h5>
 
                     <p class="commit-desc">
-                        Les membres validés peuvent accéder aux éditions
+                        Les membres validÃ©s peuvent accÃ©der aux Ã©ditions
                         restreintes avant leur ouverture publique.
                     </p>
 
@@ -781,12 +781,12 @@
                 <div class="commit-body">
 
                     <h5 class="commit-title font-mono">
-                        ÉDITIONS LIMITÉES
+                        Ã‰DITIONS LIMITÃ‰ES
                     </h5>
 
                     <p class="commit-desc">
-                        Chaque drop est pensé comme une édition distincte
-                        avec une disponibilité contrôlée.
+                        Chaque drop est pensÃ© comme une Ã©dition distincte
+                        avec une disponibilitÃ© contrÃ´lÃ©e.
                     </p>
 
                 </div>
@@ -797,114 +797,6 @@
 
     </div>
 
-
-    {{-- =========================================================
-         05. FOOTER
-         Aucun route fantôme.
-    ========================================================== --}}
-
-    <footer class="noad-global-footer">
-
-        <div class="container-custom">
-
-            <div class="footer-newsletter-row">
-
-                <div class="footer-brand-lockup">
-
-                    <div class="noad-logo font-mono">
-
-                        <span>
-                            NO
-                        </span>
-
-                        <span>
-                            AD
-                        </span>
-
-                    </div>
-
-
-                    <div class="brand-text">
-
-                        <span class="brand-name">
-                            NOAD
-                        </span>
-
-                        <span class="brand-sub">
-                            NO ADVANTAGE
-                        </span>
-
-                        <span class="brand-motto font-mono">
-                            DEFEND YOUR PRINCIPLES
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="footer-links-nav font-mono">
-
-                <a href="{{ route('shop.index') }}">
-                    BOUTIQUE
-                </a>
-
-                <a
-                    href="{{ route('drops.index') }}"
-                    class="active"
-                >
-                    DROPS
-                </a>
-
-            </div>
-
-
-            <div class="footer-legal-bar font-mono">
-
-                <div class="legal-links">
-
-                    <span>
-                        NOAD — NO ADVANTAGE
-                    </span>
-
-                    <span class="sep">
-                        /
-                    </span>
-
-                    <span>
-                        DEFEND YOUR PRINCIPLES
-                    </span>
-
-                </div>
-
-
-                <div class="social-links">
-
-                    <a href="#">
-                        INSTAGRAM
-                    </a>
-
-                    <a href="#">
-                        TIKTOK
-                    </a>
-
-                    <a href="#">
-                        YOUTUBE
-                    </a>
-
-                    <a href="#">
-                        X
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </footer>
 
 </div>
 
@@ -1528,7 +1420,7 @@
 
 
 /* ==========================================================================
-   ÉTAT VIDE
+   Ã‰TAT VIDE
    ========================================================================== */
 
 .drops-empty-state {
