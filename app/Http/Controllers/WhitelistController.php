@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Actions\Drops\RequestWhitelistAction;
 use App\Models\Drop;
+use App\Rules\AlgerianMobileNumber;
 use App\Services\AlgeriaShippingService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -33,16 +34,24 @@ class WhitelistController extends Controller
     public function store(Request $request, RequestWhitelistAction $requestWhitelist)
     {
         $wilayaNames = (new AlgeriaShippingService())->getWilayaNames();
+        $phone = AlgerianMobileNumber::normalize($request->input('phone'));
+
+        if ($phone !== null) {
+            $request->merge(['phone' => $phone]);
+        }
 
         $validated = $request->validate([
             'drop_id' => ['required', 'integer', 'exists:drops,id'],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:30'],
+            'phone' => ['bail', 'required', 'string', new AlgerianMobileNumber, 'max:30'],
             'wilaya' => ['required', 'string', 'max:100', Rule::in($wilayaNames)],
             'preferred_size' => ['required', 'string', Rule::in(['S', 'M', 'L', 'XL', 'XXL'])],
             'motivation' => ['nullable', 'string', 'max:2000'],
             'terms_whitelist' => ['accepted'],
+        ], [
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.string' => 'Le numéro de téléphone doit être une chaîne valide.',
         ]);
 
         $drop = Drop::findOrFail($validated['drop_id']);

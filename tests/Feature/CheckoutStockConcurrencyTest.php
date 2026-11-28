@@ -47,7 +47,7 @@ class CheckoutStockConcurrencyTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
@@ -296,7 +296,7 @@ class CheckoutStockConcurrencyTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
@@ -373,7 +373,7 @@ class CheckoutStockConcurrencyTest extends TestCase
         $payload = [
             'checkout_token' => '11111111-1111-4111-8111-111111111111',
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
@@ -435,7 +435,7 @@ class CheckoutStockConcurrencyTest extends TestCase
         $this->actingAs($owner)->post(route('checkout.store'), [
             'checkout_token' => $token,
             'full_name' => 'Owner',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
@@ -454,7 +454,7 @@ class CheckoutStockConcurrencyTest extends TestCase
         $response = $this->actingAs($attacker)->post(route('checkout.store'), [
             'checkout_token' => $token,
             'full_name' => 'Attacker',
-            'phone' => '987654321',
+            'phone' => '0555123456',
             'address' => '456 Side',
             'wilaya' => 'Oran',
             'payment_method' => 'cod',
@@ -480,7 +480,7 @@ class CheckoutStockConcurrencyTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
@@ -524,7 +524,7 @@ class CheckoutStockConcurrencyTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
@@ -577,7 +577,7 @@ class CheckoutStockConcurrencyTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',

@@ -196,7 +196,7 @@ class DropWhitelistRequestTest extends TestCase
             'drop_id' => $drop->id,
             'name' => 'Amine Benali',
             'email' => 'amine@example.com',
-            'phone' => '0550123456',
+            'phone' => '+213 550 12 34 56',
             'wilaya' => '16 - Alger',
             'preferred_size' => 'L',
             'motivation' => 'Fan de la première heure',
@@ -234,6 +234,33 @@ class DropWhitelistRequestTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors(['wilaya', 'terms_whitelist']);
+        $this->assertDatabaseCount('drop_whitelists', 0);
+    }
+
+    public function test_whitelist_form_rejects_invalid_phone_numbers_with_a_french_error(): void
+    {
+        $user = User::factory()->create();
+        $drop = $this->makeDrop();
+        $this->makeProductWithStock($drop, 5);
+
+        foreach (['0455123456', '055512345', '05551234567', 'abc', ''] as $phone) {
+            $response = $this->actingAs($user)->post(route('whitelist.store'), [
+                'drop_id' => $drop->id,
+                'name' => 'Amine Benali',
+                'email' => 'amine@example.com',
+                'phone' => $phone,
+                'wilaya' => '16 - Alger',
+                'preferred_size' => 'L',
+                'terms_whitelist' => '1',
+            ]);
+
+            $response->assertSessionHasErrors('phone');
+            $this->assertStringContainsString(
+                'numéro',
+                session('errors')->getBag('default')->first('phone')
+            );
+        }
+
         $this->assertDatabaseCount('drop_whitelists', 0);
     }
 

@@ -52,13 +52,18 @@ class CheckoutSnapshotsTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555 12 34 56',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',
         ]);
 
         $response->assertRedirect();
+
+        $this->assertDatabaseHas('orders', [
+            'user_id' => $user->id,
+            'phone' => '0555123456',
+        ]);
 
         $this->get($response->headers->get('Location'))
             ->assertOk()
@@ -74,6 +79,27 @@ class CheckoutSnapshotsTest extends TestCase
             'variant_color' => 'Blue',
             'product_name' => 'T-shirt',
         ]);
+    }
+
+    public function test_checkout_rejects_invalid_phone_numbers_with_a_french_error(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (['0455123456', '055512345', '05551234567', 'abc', ''] as $phone) {
+            $response = $this->actingAs($user)->post(route('checkout.store'), [
+                'full_name' => 'John Doe',
+                'phone' => $phone,
+                'address' => '123 Main',
+                'wilaya' => 'Algiers',
+                'payment_method' => 'cod',
+            ]);
+
+            $response->assertSessionHasErrors('phone');
+            $this->assertStringContainsString(
+                'numéro',
+                session('errors')->getBag('default')->first('phone')
+            );
+        }
     }
 
     public function test_checkout_snapshots_the_active_drop_on_order_items()
@@ -115,7 +141,7 @@ class CheckoutSnapshotsTest extends TestCase
 
         $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
-            'phone' => '123456789',
+            'phone' => '0555123456',
             'address' => '123 Main',
             'wilaya' => 'Algiers',
             'payment_method' => 'cod',

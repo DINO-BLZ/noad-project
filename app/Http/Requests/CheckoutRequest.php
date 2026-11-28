@@ -2,11 +2,21 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\AlgerianMobileNumber;
 use App\Services\AlgeriaShippingService;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CheckoutRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $phone = AlgerianMobileNumber::normalize($this->input('phone'));
+
+        if ($phone !== null) {
+            $this->merge(['phone' => $phone]);
+        }
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -17,7 +27,7 @@ class CheckoutRequest extends FormRequest
         return [
             'checkout_token' => 'nullable|uuid',
             'full_name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
+            'phone' => ['bail', 'required', 'string', new AlgerianMobileNumber, 'max:30'],
             'address' => 'required|string|max:255',
             'wilaya' => 'required|string|max:100',
             'commune' => 'nullable|string|max:100',
@@ -28,6 +38,14 @@ class CheckoutRequest extends FormRequest
             // le support de 'cib' pour éviter de tout refaire une fois
             // le paiement carte activé.
             'payment_method' => 'required|in:cod',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.string' => 'Le numéro de téléphone doit être une chaîne valide.',
         ];
     }
 
