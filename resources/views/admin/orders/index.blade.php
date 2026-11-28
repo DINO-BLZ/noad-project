@@ -538,7 +538,7 @@
                 </th>
 
                 <th>
-                    TOTAL TTC &amp; RÈGLEMENT
+                    TOTAL À ENCAISSER
                 </th>
 
                 <th>
@@ -725,7 +725,7 @@
                             <span class="total-val">
 
                                 {{ number_format(
-                                    $order->total ?? 0,
+                                    $order->cod_amount,
                                     0,
                                     ',',
                                     ' '

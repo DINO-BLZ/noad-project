@@ -307,7 +307,7 @@
                                 </th>
 
                                 <th>
-                                    TOTAL
+                                    TOTAL À ENCAISSER
                                 </th>
 
                                 <th>
@@ -411,7 +411,7 @@
 
                                         <strong>
 
-                                            {{ number_format($order->total, 0, ',', ' ') }}
+                                            {{ number_format($order->cod_amount, 0, ',', ' ') }}
 
                                             DA
 

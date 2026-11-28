@@ -991,7 +991,7 @@
                         <div class="coll-amount-row">
 
                             <span class="coll-amount">
-                                {{ number_format((float) $order->total, 0, ',', ' ') }}
+                                {{ number_format($order->cod_amount, 0, ',', ' ') }}
                             </span>
 
                             <span class="coll-curr">

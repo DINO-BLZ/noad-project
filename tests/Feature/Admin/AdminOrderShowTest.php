@@ -46,10 +46,21 @@ class AdminOrderShowTest extends TestCase
             ->assertOk();
     }
 
-    private function createOrderWithItem(OrderStatus $status): Order
+    public function test_collection_amount_includes_shipping_cost(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+        $order = $this->createOrderWithItem(OrderStatus::Pending, shippingCost: 10);
+
+        $this->actingAs($admin)
+            ->get(route('admin.orders.show', $order))
+            ->assertOk()
+            ->assertSeeInOrder(['MONTANT EXACT À COLLECTER', '60', 'DA']);
+    }
+
+    private function createOrderWithItem(OrderStatus $status, float $shippingCost = 0): Order
     {
         $variant = $this->createVariant();
-        $order = $this->createOrder($status);
+        $order = $this->createOrder($status, $shippingCost);
 
         OrderItem::create([
             'order_id' => $order->id,
@@ -65,7 +76,7 @@ class AdminOrderShowTest extends TestCase
         return $order;
     }
 
-    private function createOrder(OrderStatus $status): Order
+    private function createOrder(OrderStatus $status, float $shippingCost): Order
     {
         $user = User::factory()->create();
 
@@ -78,6 +89,7 @@ class AdminOrderShowTest extends TestCase
             'payment_method' => 'cod',
             'status' => $status,
             'total' => 50,
+            'shipping_cost' => $shippingCost,
         ]);
     }
 
