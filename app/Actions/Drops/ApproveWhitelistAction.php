@@ -6,6 +6,7 @@ use App\Enums\WhitelistStatus;
 use App\Models\Drop;
 use App\Models\DropWhitelist;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use LogicException;
 
 class ApproveWhitelistAction
@@ -61,10 +62,21 @@ class ApproveWhitelistAction
             }
 
             /*
-             * Approve the request.
+             * Approve the request and generate access key/window if missing.
              */
+            $accessKey = $lockedWhitelist->access_key
+                ?: 'WL-'.str_pad((string) $lockedDrop->id, 2, '0', STR_PAD_LEFT).'-'.strtoupper(Str::random(8));
+
+            $accessWindow = $lockedWhitelist->access_window ?: (
+                $lockedDrop->start_date && $lockedDrop->start_date->isFuture()
+                    ? $lockedDrop->start_date->copy()->subHours(2)->format('d.m.Y @ H:i').' (H-2)'
+                    : 'ACCÈS ACTIF'
+            );
+
             $lockedWhitelist->update([
                 'status' => WhitelistStatus::Approved->value,
+                'access_key' => $accessKey,
+                'access_window' => $accessWindow,
             ]);
 
             /*

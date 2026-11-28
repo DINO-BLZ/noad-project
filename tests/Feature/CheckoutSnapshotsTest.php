@@ -47,9 +47,8 @@ class CheckoutSnapshotsTest extends TestCase
         $this->actingAs($user)
             ->get(route('checkout.index'))
             ->assertOk()
-            ->assertSee('TOTAL ARTICLES, HORS LIVRAISON')
-            ->assertSee('À CONFIRMER AVANT EXPÉDITION')
-            ->assertDontSee('CALCULÉE À LA COMMANDE');
+            ->assertSee('SÉLECTIONNEZ UNE WILAYA')
+            ->assertDontSee('À CONFIRMER AVANT EXPÉDITION');
 
         $response = $this->actingAs($user)->post(route('checkout.store'), [
             'full_name' => 'John Doe',
@@ -63,8 +62,11 @@ class CheckoutSnapshotsTest extends TestCase
 
         $this->get($response->headers->get('Location'))
             ->assertOk()
-            ->assertSee('FRAIS LIVRAISON NON INCLUS')
-            ->assertSee('À CONFIRMER AVANT EXPÉDITION');
+            ->assertSee('TOTAL À PAYER (COD)')
+            ->assertSee('500 DA')
+            ->assertSee('550 DA')
+            ->assertDontSee('FRAIS LIVRAISON NON INCLUS')
+            ->assertDontSee('À CONFIRMER AVANT EXPÉDITION');
 
         $this->assertDatabaseHas('order_items', [
             'variant_sku' => 'SKU-123',

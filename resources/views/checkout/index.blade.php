@@ -483,20 +483,8 @@
                         </span>
 
                         <span id="shipping-fee-status">
-                            À CONFIRMER AVANT EXPÉDITION
+                            SÉLECTIONNEZ UNE WILAYA
                         </span>
-
-                    </div>
-
-                    <div class="checkout-summary-row shipping-estimate-row" id="shipping-estimate-row" style="display: none;">
-
-                        <span>
-                            ESTIMATION TRANSPORT (YALIDINE/ZR)
-                        </span>
-
-                        <strong id="shipping-estimate-amount" style="color: var(--accent, #b02e26);">
-                            0 DA
-                        </strong>
 
                     </div>
 
@@ -506,7 +494,7 @@
                 <div class="checkout-summary-total">
 
                     <span>
-                        TOTAL ARTICLES, HORS LIVRAISON
+                        TOTAL ARTICLES
                     </span>
 
                     <strong id="summary-items-total" data-items-total="{{ $total }}">
@@ -518,7 +506,7 @@
                 <div class="checkout-summary-final-box" id="summary-final-box" style="display: none;">
                     <div class="final-box-inner">
                         <span class="final-box-label">
-                            TOTAL ESTIMÉ À LA LIVRAISON (COD)
+                            TOTAL À PAYER À LA LIVRAISON (COD)
                         </span>
                         <strong id="summary-grand-total" class="final-box-val">
                             {{ number_format($total, 0, ',', ' ') }} DA
@@ -544,7 +532,7 @@
                         </strong>
 
                         <p>
-                            Aucun acompte requis. Les frais de livraison seront confirmés avant expédition; le montant affiché ci-dessus ne les inclut pas.
+                            Aucun acompte requis. Sélectionnez votre wilaya pour voir l'estimation des frais de livraison inclus dans le total à payer.
                         </p>
 
                     </div>
@@ -1167,8 +1155,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const communeSelect = document.getElementById('commune');
     const oldCommune = communeSelect ? communeSelect.dataset.oldVal : '';
     const deliveryTypeInputs = document.querySelectorAll('input[name="delivery_type"]');
-    const shippingEstimateRow = document.getElementById('shipping-estimate-row');
-    const shippingEstimateAmount = document.getElementById('shipping-estimate-amount');
+    const shippingFeeStatus = document.getElementById('shipping-fee-status');
     const summaryFinalBox = document.getElementById('summary-final-box');
     const summaryGrandTotal = document.getElementById('summary-grand-total');
     const itemsTotal = parseFloat(document.getElementById('summary-items-total')?.dataset.itemsTotal || '0');
@@ -1257,16 +1244,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateShippingEstimate(fee) {
-        if (!shippingEstimateRow || !shippingEstimateAmount || !summaryFinalBox || !summaryGrandTotal) return;
+        if (!shippingFeeStatus || !summaryFinalBox || !summaryGrandTotal) return;
 
         if (fee > 0) {
-            shippingEstimateRow.style.display = 'flex';
-            shippingEstimateAmount.textContent = fee.toLocaleString('fr-FR') + ' DA';
+            shippingFeeStatus.textContent = fee.toLocaleString('fr-FR') + ' DA';
+            shippingFeeStatus.style.color = 'var(--accent, #b02e26)';
+            shippingFeeStatus.style.fontWeight = '700';
             summaryFinalBox.style.display = 'block';
             const grandTotal = itemsTotal + fee;
             summaryGrandTotal.textContent = grandTotal.toLocaleString('fr-FR') + ' DA';
         } else {
-            shippingEstimateRow.style.display = 'none';
+            shippingFeeStatus.textContent = 'SÉLECTIONNEZ UNE WILAYA';
+            shippingFeeStatus.style.color = '';
+            shippingFeeStatus.style.fontWeight = '';
             summaryFinalBox.style.display = 'none';
         }
     }

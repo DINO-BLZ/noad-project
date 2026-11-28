@@ -326,11 +326,25 @@
                     <div class="fin-row">
 
                         <span class="fin-lbl">
-                            TOTAL DE LA COMMANDE
+                            SOUS-TOTAL ARTICLES
                         </span>
 
                         <span class="fin-val">
                             {{ number_format((float) $order->total, 0, ',', ' ') }}
+                            DA
+                        </span>
+
+                    </div>
+
+
+                    <div class="fin-row">
+
+                        <span class="fin-lbl">
+                            FRAIS DE LIVRAISON ({{ strtoupper($order->delivery_type_label) }})
+                        </span>
+
+                        <span class="fin-val">
+                            {{ number_format((float) $order->shipping_cost, 0, ',', ' ') }}
                             DA
                         </span>
 
@@ -368,17 +382,17 @@
                         <div class="total-title-stack">
 
                             <span class="hero-total-label">
-                                TOTAL À PERCEVOIR
+                                TOTAL À PERCEVOIR (COD)
                             </span>
 
                             <span class="hero-total-sub">
-                                Montant enregistré sur la commande
+                                Articles + Livraison
                             </span>
 
                         </div>
 
                         <span class="hero-total-amount">
-                            {{ number_format((float) $order->total, 0, ',', ' ') }}
+                            {{ number_format($order->cod_amount, 0, ',', ' ') }}
                             DA
                         </span>
 

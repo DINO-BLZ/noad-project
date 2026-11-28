@@ -242,7 +242,7 @@
                     <div class="strip-amount">
 
                         <span class="amount-val">
-                            {{ number_format($order->total, 0, ',', ' ') }} DA
+                            {{ number_format($order->cod_amount, 0, ',', ' ') }} DA
                         </span>
 
                         <span class="amount-sub">
@@ -665,7 +665,7 @@
                         </span>
 
                         <span>
-                            {{ number_format($order->subtotal ?? $order->total, 0, ',', ' ') }}
+                            {{ number_format($order->subtotal, 0, ',', ' ') }}
                             DA
                         </span>
 
@@ -675,11 +675,11 @@
                     <div class="fin-row">
 
                         <span>
-                            Livraison
+                            Livraison ({{ $order->delivery_type_label }})
                         </span>
 
-                        <span class="highlight-free">
-                            À CONFIRMER AVANT EXPÉDITION
+                        <span>
+                            {{ number_format($order->shipping_cost, 0, ',', ' ') }} DA
                         </span>
 
                     </div>
@@ -707,18 +707,18 @@
                     <div class="total-text-group">
 
                         <span class="total-caption">
-                            TOTAL ARTICLES
+                            TOTAL À PAYER (COD)
                         </span>
 
                         <span class="total-title">
-                            FRAIS LIVRAISON NON INCLUS
+                            ARTICLES + LIVRAISON
                         </span>
 
                     </div>
 
                     <div class="total-figure">
 
-                        {{ number_format($order->total, 0, ',', ' ') }}
+                        {{ number_format($order->cod_amount, 0, ',', ' ') }}
 
                         DA
 

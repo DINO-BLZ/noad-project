@@ -34,6 +34,14 @@ class Order extends Model
     }
 
     /**
+     * Sous-total des articles (alias lisible pour les vues).
+     */
+    public function getSubtotalAttribute(): float
+    {
+        return (float) $this->total;
+    }
+
+    /**
      * Montant total payable en espèces à la livraison (Articles + Livraison).
      */
     public function getCodAmountAttribute(): float

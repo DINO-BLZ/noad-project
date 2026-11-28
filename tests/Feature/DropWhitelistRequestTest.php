@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Actions\Drops\ApproveWhitelistAction;
 use App\Models\Category;
 use App\Models\Drop;
 use App\Models\DropWhitelist;
@@ -159,5 +160,109 @@ class DropWhitelistRequestTest extends TestCase
 
         $response->assertRedirect(route('login'));
         $this->assertDatabaseCount('drop_whitelists', 0);
+    }
+
+    public function test_whitelist_page_shows_real_drops_58_wilayas_and_no_fake_demo_rows(): void
+    {
+        $user = User::factory()->create();
+        $activeDrop = $this->makeDrop(['name' => 'Real Active Drop']);
+        $this->makeProductWithStock($activeDrop, 5);
+
+        $endedDrop = $this->makeDrop([
+            'name' => 'Old Ended Drop',
+            'start_date' => now()->subDays(5),
+            'end_date' => now()->subDay(),
+        ]);
+        $this->makeProductWithStock($endedDrop, 5);
+
+        $response = $this->actingAs($user)->get(route('whitelist.index'));
+
+        $response->assertOk()
+            ->assertSee('REAL ACTIVE DROP')
+            ->assertDontSee('OLD ENDED DROP')
+            ->assertDontSee('URBAN ARMOUR')
+            ->assertDontSee('WL-01-8842-ALG')
+            ->assertSee('58 - El Meniaa')
+            ->assertSee('Aucune candidature whitelist enregistrée pour le moment.');
+    }
+
+    public function test_whitelist_form_validates_and_persists_all_fields(): void
+    {
+        $user = User::factory()->create();
+        $drop = $this->makeDrop();
+        $this->makeProductWithStock($drop, 5);
+
+        $response = $this->actingAs($user)->post(route('whitelist.store'), [
+            'drop_id' => $drop->id,
+            'name' => 'Amine Benali',
+            'email' => 'amine@example.com',
+            'phone' => '0550123456',
+            'wilaya' => '16 - Alger',
+            'preferred_size' => 'L',
+            'motivation' => 'Fan de la première heure',
+            'terms_whitelist' => '1',
+        ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('drop_whitelists', [
+            'drop_id' => $drop->id,
+            'user_id' => $user->id,
+            'full_name' => 'Amine Benali',
+            'email' => 'amine@example.com',
+            'phone' => '0550123456',
+            'wilaya' => '16 - Alger',
+            'preferred_size' => 'L',
+            'motivation' => 'Fan de la première heure',
+            'terms_accepted' => true,
+            'status' => 'pending',
+        ]);
+    }
+
+    public function test_whitelist_form_rejects_invalid_wilaya_and_missing_terms(): void
+    {
+        $user = User::factory()->create();
+        $drop = $this->makeDrop();
+        $this->makeProductWithStock($drop, 5);
+
+        $response = $this->actingAs($user)->post(route('whitelist.store'), [
+            'drop_id' => $drop->id,
+            'name' => 'Amine Benali',
+            'email' => 'amine@example.com',
+            'phone' => '0550123456',
+            'wilaya' => 'autre',
+            'preferred_size' => 'L',
+        ]);
+
+        $response->assertSessionHasErrors(['wilaya', 'terms_whitelist']);
+        $this->assertDatabaseCount('drop_whitelists', 0);
+    }
+
+    public function test_approving_whitelist_generates_access_key_and_window_and_renders_on_index(): void
+    {
+        $user = User::factory()->create();
+        $drop = $this->makeDrop([
+            'start_date' => now()->addDays(2),
+            'end_date' => now()->addDays(5),
+        ]);
+        $this->makeProductWithStock($drop, 5);
+
+        $whitelist = DropWhitelist::create([
+            'drop_id' => $drop->id,
+            'user_id' => $user->id,
+            'status' => 'pending',
+        ]);
+
+        $approved = app(ApproveWhitelistAction::class)->execute($drop, $whitelist);
+
+        $this->assertNotNull($approved->access_key);
+        $this->assertStringStartsWith('WL-', $approved->access_key);
+        $this->assertNotNull($approved->access_window);
+
+        $this->actingAs($user)
+            ->get(route('whitelist.index'))
+            ->assertOk()
+            ->assertSee($approved->access_key)
+            ->assertSee($approved->access_window)
+            ->assertSee(route('drops.show', $drop));
     }
 }

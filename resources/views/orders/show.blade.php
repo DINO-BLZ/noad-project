@@ -192,15 +192,15 @@
                     <div class="order-summary-footer font-mono">
                         <div class="summary-row">
                             <span class="summary-lbl">Sous-total articles :</span>
-                            <span class="summary-val">{{ number_format($order->total, 0, ',', ' ') }} DA</span>
+                            <span class="summary-val">{{ number_format($order->subtotal, 0, ',', ' ') }} DA</span>
                         </div>
                         <div class="summary-row">
-                            <span class="summary-lbl">Frais de livraison :</span>
-                            <span class="summary-val text-muted">À confirmer par le transporteur</span>
+                            <span class="summary-lbl">Livraison ({{ $order->delivery_type_label }}) :</span>
+                            <span class="summary-val">{{ number_format($order->shipping_cost, 0, ',', ' ') }} DA</span>
                         </div>
                         <div class="summary-row total-row">
-                            <span class="summary-lbl">TOTAL ARTICLES (À PAYER EN ESPÈCES) :</span>
-                            <span class="summary-val text-accent">{{ number_format($order->total, 0, ',', ' ') }} DA</span>
+                            <span class="summary-lbl">TOTAL À PAYER EN ESPÈCES (COD) :</span>
+                            <span class="summary-val text-accent">{{ number_format($order->cod_amount, 0, ',', ' ') }} DA</span>
                         </div>
                     </div>
                 </section>

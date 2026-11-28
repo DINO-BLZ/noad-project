@@ -85,11 +85,11 @@
                     </span>
 
                     <div class="widget-val text-accent">
-                        1 CANDIDATURE ACTIVE
+                        {{ $applications->count() }} {{ $applications->count() > 1 ? 'CANDIDATURES' : 'CANDIDATURE' }}
                     </div>
 
                     <span class="widget-sub">
-                        VÃ‰RIFICATION D'IDENTITÃ‰ : CONFORME
+                        {{ $applications->where('status', 'approved')->count() }} APPROUVÉE(S) // {{ $applications->where('status', 'pending')->count() }} EN ATTENTE
                     </span>
 
                 </div>
@@ -112,6 +112,36 @@
                 </span>
 
                 {{ session('success') }}
+
+            </div>
+
+        @endif
+
+
+        @if(session('info'))
+
+            <div class="alert-box alert-success font-mono">
+
+                <span class="dot-green">
+                    ℹ
+                </span>
+
+                {{ session('info') }}
+
+            </div>
+
+        @endif
+
+
+        @if($errors->any())
+
+            <div class="alert-box alert-error font-mono">
+
+                <ul style="margin: 0; padding-left: 18px;">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
 
             </div>
 
@@ -200,44 +230,27 @@
                                 required
                             >
 
-                                @if(isset($drops) && $drops->count() > 0)
+                                @forelse($drops as $availableDrop)
 
-                                    @foreach($drops as $availableDrop)
-
-                                        <option
-                                            value="{{ $availableDrop->id }}"
-                                            {{ old('drop_id') == $availableDrop->id ? 'selected' : '' }}
-                                        >
-                                            {{ strtoupper($availableDrop->code ?? 'DROP') }}
-                                            â€”
-                                            {{ strtoupper($availableDrop->name) }}
-                                            [OUVERTURE :
-                                            {{ $availableDrop->release_date
-                                                ? $availableDrop->release_date->format('d.m.Y')
-                                                : 'Ã€ VENIR'
-                                            }}]
-                                        </option>
-
-                                    @endforeach
-
-                                @else
-
-                                    <option value="2" selected>
-                                        DROP 02 â€” URBAN ARMOUR
-                                        [DÃ‰CEMBRE 2026 // ESTIMÃ‰ 250 UNITÃ‰S]
+                                    <option
+                                        value="{{ $availableDrop->id }}"
+                                        {{ old('drop_id') == $availableDrop->id ? 'selected' : '' }}
+                                    >
+                                        {{ strtoupper($availableDrop->name) }}
+                                        [OUVERTURE :
+                                        {{ $availableDrop->start_date
+                                            ? $availableDrop->start_date->format('d.m.Y')
+                                            : 'À VENIR'
+                                        }}]
                                     </option>
 
-                                    <option value="1">
-                                        DROP 01 â€” THE RESISTANCE
-                                        [SESSION LIVE // CLÃ”TURE IMMINENTE]
+                                @empty
+
+                                    <option value="" disabled selected>
+                                        Aucun drop ouvert aux candidatures pour le moment
                                     </option>
 
-                                    <option value="3">
-                                        DROP 03 â€” CASUAL ARCHIVE
-                                        [FÃ‰VRIER 2027 // INSCRIPTIONS PRÃ‰-TEST]
-                                    </option>
-
-                                @endif
+                                @endforelse
 
                             </select>
 
@@ -341,48 +354,17 @@
                                 >
 
                                     <option value="">
-                                        SÃ©lectionnez votre wilaya (58 wilayas)
+                                        Sélectionnez votre wilaya (58 wilayas)
                                     </option>
 
-                                    <option value="16 - Alger" selected>
-                                        16 â€” Alger
-                                    </option>
-
-                                    <option value="31 - Oran">
-                                        31 â€” Oran
-                                    </option>
-
-                                    <option value="25 - Constantine">
-                                        25 â€” Constantine
-                                    </option>
-
-                                    <option value="06 - BÃ©jaÃ¯a">
-                                        06 â€” BÃ©jaÃ¯a
-                                    </option>
-
-                                    <option value="15 - Tizi Ouzou">
-                                        15 â€” Tizi Ouzou
-                                    </option>
-
-                                    <option value="19 - SÃ©tif">
-                                        19 â€” SÃ©tif
-                                    </option>
-
-                                    <option value="23 - Annaba">
-                                        23 â€” Annaba
-                                    </option>
-
-                                    <option value="09 - Blida">
-                                        09 â€” Blida
-                                    </option>
-
-                                    <option value="35 - BoumerdÃ¨s">
-                                        35 â€” BoumerdÃ¨s
-                                    </option>
-
-                                    <option value="autre">
-                                        Autres wilayas (RÃ©seau national)
-                                    </option>
+                                    @foreach($wilayas as $w)
+                                        <option
+                                            value="{{ $w['name'] }}"
+                                            {{ old('wilaya') === $w['name'] ? 'selected' : '' }}
+                                        >
+                                            {{ $w['name'] }}
+                                        </option>
+                                    @endforeach
 
                                 </select>
 
@@ -462,8 +444,9 @@
                                 <input
                                     type="checkbox"
                                     name="terms_whitelist"
+                                    value="1"
                                     required
-                                    checked
+                                    {{ old('terms_whitelist') ? 'checked' : '' }}
                                 >
 
                                 <span class="checkmark"></span>
@@ -711,297 +694,144 @@
 
                     <tbody>
 
-                        @if(isset($applications) && count($applications) > 0)
-
-                            @foreach($applications as $app)
-
-                                <tr>
-
-                                    <td>
-
-                                        <div class="drop-cell-title font-bold">
-                                            {{ strtoupper($app->drop->name ?? 'DROP') }}
-                                        </div>
-
-                                        <div class="drop-cell-sub">
-                                            {{ $app->drop->code ?? 'SERIES NOAD' }}
-                                        </div>
-
-                                    </td>
-
-
-                                    <td>
-                                        {{ $app->created_at
-                                            ? $app->created_at->format('d.m.Y â€” H:i')
-                                            : '14.09.2026'
-                                        }}
-                                    </td>
-
-
-                                    <td>
-
-                                        @if($app->status === 'approved')
-
-                                            <span class="status-badge badge-approved">
-                                                â— APPROUVÃ‰E
-                                            </span>
-
-                                        @elseif($app->status === 'pending')
-
-                                            <span class="status-badge badge-pending">
-                                                â— EN REVUE
-                                            </span>
-
-                                        @else
-
-                                            <span class="status-badge badge-closed">
-                                                âœ• CLÃ”TURÃ‰E
-                                            </span>
-
-                                        @endif
-
-                                    </td>
-
-
-                                    <td>
-
-                                        @if($app->access_key)
-
-                                            <span class="key-code font-bold">
-                                                {{ $app->access_key }}
-                                            </span>
-
-                                        @else
-
-                                            <span class="text-muted">
-                                                EN COURS D'ATTRIBUTION
-                                            </span>
-
-                                        @endif
-
-                                    </td>
-
-
-                                    <td>
-
-                                        @if($app->access_window)
-
-                                            <span class="time-window">
-                                                {{ $app->access_window }}
-                                            </span>
-
-                                        @else
-
-                                            <span class="text-muted">
-                                                COMMUNIQUÃ‰ PAR SMS
-                                            </span>
-
-                                        @endif
-
-                                    </td>
-
-
-                                    <td class="text-right">
-
-                                        @if($app->status === 'approved')
-
-                                            <a
-                                                href="{{ route('drops.show', $app->drop_id) }}"
-                                                class="btn-table-action"
-                                            >
-                                                ACCÃ‰DER â†’
-                                            </a>
-
-                                        @else
-
-                                            <span class="text-muted">
-                                                â€”
-                                            </span>
-
-                                        @endif
-
-                                    </td>
-
-                                </tr>
-
-                            @endforeach
-
-                        @else
-
-
-                            {{-- =====================================
-                                 FALLBACK / DONNÃ‰ES DE DÃ‰MONSTRATION
-                            ====================================== --}}
-
-
-                            {{-- DROP 01 --}}
+                        @forelse($applications as $app)
 
                             <tr>
 
                                 <td>
 
                                     <div class="drop-cell-title font-bold">
-                                        DROP 01 â€” THE RESISTANCE
+                                        {{ strtoupper($app->drop->name ?? 'DROP') }}
                                     </div>
 
                                     <div class="drop-cell-sub">
-                                        SERIES // 01 â€¢ AUTUMN 26
+                                        {{ $app->drop?->slug ? strtoupper($app->drop->slug) : 'SERIES NOAD' }}
                                     </div>
 
                                 </td>
 
-                                <td>
-                                    14.09.2026 â€” 11:24
-                                </td>
 
                                 <td>
-
-                                    <span class="status-badge badge-approved">
-                                        â— APPROUVÃ‰E
-                                    </span>
-
+                                    {{ $app->created_at
+                                        ? $app->created_at->format('d.m.Y — H:i')
+                                        : '—'
+                                    }}
                                 </td>
+
 
                                 <td>
 
-                                    <span class="key-code font-bold">
-                                        WL-01-8842-ALG
-                                    </span>
+                                    @if($app->status === 'approved')
+
+                                        <span class="status-badge badge-approved">
+                                            ● APPROUVÉE
+                                        </span>
+
+                                    @elseif($app->status === 'pending')
+
+                                        <span class="status-badge badge-pending">
+                                            ● EN REVUE
+                                        </span>
+
+                                    @elseif($app->status === 'rejected')
+
+                                        <span class="status-badge badge-closed">
+                                            ✕ REFUSÉE
+                                        </span>
+
+                                    @else
+
+                                        <span class="status-badge badge-closed">
+                                            ✕ CLÔTURÉE
+                                        </span>
+
+                                    @endif
 
                                 </td>
+
 
                                 <td>
 
-                                    <span class="time-window">
-                                        18.09.2026 @ 18:00 (H-2)
-                                    </span>
+                                    @if($app->access_key)
+
+                                        <span class="key-code font-bold">
+                                            {{ $app->access_key }}
+                                        </span>
+
+                                    @elseif($app->status === 'rejected')
+
+                                        <span class="text-muted">
+                                            NON ATTRIBUÉE
+                                        </span>
+
+                                    @else
+
+                                        <span class="text-muted">
+                                            EN COURS D'ATTRIBUTION
+                                        </span>
+
+                                    @endif
 
                                 </td>
+
+
+                                <td>
+
+                                    @if($app->access_window)
+
+                                        <span class="time-window">
+                                            {{ $app->access_window }}
+                                        </span>
+
+                                    @elseif($app->status === 'rejected')
+
+                                        <span class="text-muted">
+                                            —
+                                        </span>
+
+                                    @else
+
+                                        <span class="text-muted">
+                                            EN ATTENTE DE VALIDATION
+                                        </span>
+
+                                    @endif
+
+                                </td>
+
 
                                 <td class="text-right">
 
-                                    <a
-                                        href="{{ route('drops.show', 1) }}"
-                                        class="btn-table-action"
-                                    >
-                                        ACCÃ‰DER â†’
-                                    </a>
+                                    @if($app->status === 'approved' && $app->drop)
+
+                                        <a
+                                            href="{{ route('drops.show', $app->drop) }}"
+                                            class="btn-table-action"
+                                        >
+                                            ACCÉDER →
+                                        </a>
+
+                                    @else
+
+                                        <span class="text-muted">
+                                            —
+                                        </span>
+
+                                    @endif
 
                                 </td>
 
                             </tr>
 
-
-                            {{-- DROP 02 --}}
+                        @empty
 
                             <tr>
-
-                                <td>
-
-                                    <div class="drop-cell-title font-bold">
-                                        DROP 02 â€” URBAN ARMOUR
-                                    </div>
-
-                                    <div class="drop-cell-sub">
-                                        SERIES // 02 â€¢ WINTER 26
-                                    </div>
-
+                                <td colspan="6" style="text-align: center; padding: 32px; color: #888;">
+                                    Aucune candidature whitelist enregistrée pour le moment.
                                 </td>
-
-                                <td>
-                                    Hier â€” 19:40
-                                </td>
-
-                                <td>
-
-                                    <span class="status-badge badge-pending">
-                                        â— EN COURS DE REVUE
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    <span class="text-muted">
-                                        GÃ‰NÃ‰RATION SOUS 24H
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    <span class="text-muted">
-                                        OUVERTURE DÃ‰CEMBRE
-                                    </span>
-
-                                </td>
-
-                                <td class="text-right">
-
-                                    <span class="badge-waiting font-mono">
-                                        FILE #182
-                                    </span>
-
-                                </td>
-
                             </tr>
 
-
-                            {{-- CAPSULE 0.5 --}}
-
-                            <tr>
-
-                                <td>
-
-                                    <div class="drop-cell-title font-bold">
-                                        CAPSULE 0.5 â€” DERBY NOIR
-                                    </div>
-
-                                    <div class="drop-cell-sub">
-                                        ARCHIVE // PRINTEMPS 26
-                                    </div>
-
-                                </td>
-
-                                <td>
-                                    10.05.2026
-                                </td>
-
-                                <td>
-
-                                    <span class="status-badge badge-closed">
-                                        âœ• CLÃ”TURÃ‰E
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    <span class="text-muted">
-                                        SESSION TERMINÃ‰E
-                                    </span>
-
-                                </td>
-
-                                <td>
-
-                                    <span class="text-muted">
-                                        SOLD OUT
-                                    </span>
-
-                                </td>
-
-                                <td class="text-right">
-
-                                    <span class="text-muted">
-                                        ARCHIVÃ‰
-                                    </span>
-
-                                </td>
-
-                            </tr>
-
-                        @endif
+                        @endforelse
 
                     </tbody>
 

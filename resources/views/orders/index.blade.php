@@ -186,7 +186,7 @@
                             <div class="order-total-block">
                                 <span class="total-label font-mono">TOTAL À RÉGLER (COD) :</span>
                                 <span class="total-amount font-mono">
-                                    {{ number_format($order->total, 0, ',', ' ') }} DA
+                                    {{ number_format($order->cod_amount, 0, ',', ' ') }} DA
                                 </span>
                             </div>
 
