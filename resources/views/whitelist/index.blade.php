@@ -1,4 +1,4 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('robots', 'noindex, nofollow')
 
@@ -7,20 +7,20 @@
 <div class="noad-whitelist-page">
 
     {{-- =========================================================
-         01. BANDE TECHNIQUE SUPÃ‰RIEURE
+         01. BANDE TECHNIQUE SUPÉRIEURE
     ========================================================== --}}
 
     <div class="wl-top-strip">
         <div class="container-wl strip-flex">
 
             <div class="strip-left font-mono">
-                <span class="dot-red-sq">â– </span>
+                <span class="dot-red-sq">■</span>
                 SYS.ID: WL-ALGER-2026 // ADMISSION RESTREINTE
             </div>
 
             <div class="strip-right font-mono">
-                <span class="pulse-dot">â—</span>
-                REGISTRE OPÃ‰RATIONNEL // CANDIDATURE UNIQUE PAR COMPTE
+                <span class="pulse-dot">●</span>
+                REGISTRE OPÉRATIONNEL // CANDIDATURE UNIQUE PAR COMPTE
             </div>
 
         </div>
@@ -30,7 +30,7 @@
     <div class="container-wl">
 
         {{-- =====================================================
-             02. EN-TÃŠTE & FIL D'ARIANE
+             02. EN-TÊTE & FIL D'ARIANE
         ====================================================== --}}
 
         <div class="wl-header-section">
@@ -54,7 +54,7 @@
                 </span>
 
                 <span class="meta-tag">
-                    PROTOCOLE D'ACCÃˆS ANTICIPÃ‰
+                    PROTOCOLE D'ACCÈS ANTICIPÉ
                 </span>
 
             </div>
@@ -69,10 +69,10 @@
                     </h1>
 
                     <p class="wl-lead-desc">
-                        L'accÃ¨s aux allocations numÃ©rotÃ©es et drops restreints NOAD
-                        s'effectue exclusivement sous rÃ©serve de validation par notre atelier.
-                        Les adhÃ©rents enregistrÃ©s disposent d'un crÃ©neau prioritaire sÃ©curisÃ©
-                        par clÃ© cryptÃ©e.
+                        L'accès aux allocations numérotées et drops restreints NOAD
+                        s'effectue exclusivement sous réserve de validation par notre atelier.
+                        Les adhérents enregistrés disposent d'un créneau prioritaire sécurisé
+                        par clé cryptée.
                     </p>
 
                 </div>
@@ -108,7 +108,7 @@
             <div class="alert-box alert-success font-mono">
 
                 <span class="dot-green">
-                    âœ”
+                    ✔
                 </span>
 
                 {{ session('success') }}
@@ -153,7 +153,7 @@
             <div class="alert-box alert-error font-mono">
 
                 <span class="dot-red">
-                    âœ–
+                    ✖
                 </span>
 
                 {{ session('error') }}
@@ -172,7 +172,7 @@
 
 
             {{-- =================================================
-                 04.1 COLONNE GAUCHE â€” FORMULAIRE
+                 04.1 COLONNE GAUCHE — FORMULAIRE
             ================================================== --}}
 
             <div class="wl-form-column">
@@ -193,7 +193,7 @@
                         </h2>
 
                         <span class="card-drop-tag">
-                            DROP ACTUEL & Ã€ VENIR
+                            DROP ACTUEL & À VENIR
                         </span>
 
                     </div>
@@ -269,7 +269,7 @@
                                     for="name"
                                     class="field-label font-mono"
                                 >
-                                    NOM COMPLET DE L'ADHÃ‰RENT *
+                                    NOM COMPLET DE L'ADHÉRENT *
                                 </label>
 
                                 <input
@@ -291,7 +291,7 @@
                                     for="email"
                                     class="field-label font-mono"
                                 >
-                                    ADRESSE EMAIL SÃ‰CURISÃ‰E *
+                                    ADRESSE EMAIL SÉCURISÉE *
                                 </label>
 
                                 <input
@@ -310,7 +310,7 @@
 
 
                         {{-- -----------------------------------------
-                             TÃ‰LÃ‰PHONE + WILAYA
+                             TÉLÉPHONE + WILAYA
                         ------------------------------------------ --}}
 
                         <div class="form-row-duo">
@@ -321,7 +321,7 @@
                                     for="phone"
                                     class="field-label font-mono"
                                 >
-                                    TÃ‰LÃ‰PHONE MOBILE (RÃ‰CEPTION CLÃ‰ SMS) *
+                                    TÉLÉPHONE MOBILE (RÉCEPTION CLÉ SMS) *
                                 </label>
 
                                 <input
@@ -380,7 +380,7 @@
                         <div class="form-field-group">
 
                             <label class="field-label font-mono">
-                                TAILLE DE PRÃ‰DILECTION (ALLOCATION ESTIMÃ‰E) *
+                                TAILLE DE PRÉDILECTION (ALLOCATION ESTIMÉE) *
                             </label>
 
                             <div class="size-selector-strip font-mono">
@@ -426,7 +426,7 @@
                                 id="motivation"
                                 name="motivation"
                                 rows="3"
-                                placeholder="Indiquez votre attachement aux piÃ¨ces intemporelles NOAD ou vos prÃ©cÃ©dentes acquisitions..."
+                                placeholder="Indiquez votre attachement aux pièces intemporelles NOAD ou vos précédentes acquisitions..."
                                 class="input-textarea font-mono"
                             >{{ old('motivation') }}</textarea>
 
@@ -452,10 +452,10 @@
                                 <span class="checkmark"></span>
 
                                 <span class="terms-text">
-                                    Je certifie l'authenticitÃ© de mes coordonnÃ©es.
-                                    Je reconnais que toute tentative de revente spÃ©culative
-                                    entraÃ®nera la rÃ©siliation immÃ©diate de ma clÃ© d'accÃ¨s
-                                    et l'exclusion dÃ©finitive du registre NOAD.
+                                    Je certifie l'authenticité de mes coordonnées.
+                                    Je reconnais que toute tentative de revente spéculative
+                                    entraînera la résiliation immédiate de ma clé d'accès
+                                    et l'exclusion définitive du registre NOAD.
                                 </span>
 
                             </label>
@@ -487,7 +487,7 @@
 
 
             {{-- =================================================
-                 04.2 COLONNE DROITE â€” PROTOCOLE
+                 04.2 COLONNE DROITE — PROTOCOLE
             ================================================== --}}
 
             <div class="wl-info-column">
@@ -500,7 +500,7 @@
                     <div class="proto-top font-mono">
 
                         <span class="proto-kicker text-accent">
-                            â–  PROTOCOLE D'ADMISSION
+                            ■ PROTOCOLE D'ADMISSION
                         </span>
 
                         <span class="proto-version">
@@ -518,7 +518,7 @@
                     <div class="proto-steps-list">
 
 
-                        {{-- Ã‰TAPE 01 --}}
+                        {{-- ÉTAPE 01 --}}
 
                         <div class="proto-step-item">
 
@@ -533,8 +533,8 @@
                                 </h4>
 
                                 <p class="step-txt">
-                                    Votre profil est examinÃ© par l'Ã©quipe d'attribution
-                                    afin d'Ã©liminer les scripts automatisÃ©s et faux comptes.
+                                    Votre profil est examiné par l'équipe d'attribution
+                                    afin d'éliminer les scripts automatisés et faux comptes.
                                 </p>
 
                             </div>
@@ -542,7 +542,7 @@
                         </div>
 
 
-                        {{-- Ã‰TAPE 02 --}}
+                        {{-- ÉTAPE 02 --}}
 
                         <div class="proto-step-item">
 
@@ -553,11 +553,11 @@
                             <div class="step-body">
 
                                 <h4 class="step-head font-mono">
-                                    RÃ‰CEPTION DE LA CLÃ‰ UNIQUE
+                                    RÉCEPTION DE LA CLÉ UNIQUE
                                 </h4>
 
                                 <p class="step-txt">
-                                    Si votre demande est retenue, vous recevez un token chiffrÃ©
+                                    Si votre demande est retenue, vous recevez un token chiffré
                                     par SMS et email 2 heures avant le drop public.
                                 </p>
 
@@ -566,7 +566,7 @@
                         </div>
 
 
-                        {{-- Ã‰TAPE 03 --}}
+                        {{-- ÉTAPE 03 --}}
 
                         <div class="proto-step-item">
 
@@ -577,12 +577,12 @@
                             <div class="step-body">
 
                                 <h4 class="step-head font-mono">
-                                    SESSION PRIVÃ‰E DE COMMANDE
+                                    SESSION PRIVÉE DE COMMANDE
                                 </h4>
 
                                 <p class="step-txt">
-                                    La clÃ© vous ouvre l'accÃ¨s direct aux piÃ¨ces numÃ©rotÃ©es,
-                                    avec paiement en DA Ã  la livraison sur 58 Wilayas.
+                                    La clé vous ouvre l'accès direct aux pièces numérotées,
+                                    avec paiement en DA à la livraison sur 58 Wilayas.
                                 </p>
 
                             </div>
@@ -597,7 +597,7 @@
                     <div class="anti-bot-pledge font-mono">
 
                         <div class="pledge-icon">
-                            âš™
+                            ⚙
                         </div>
 
                         <div class="pledge-text">
@@ -608,8 +608,8 @@
 
                             <br>
 
-                            Â« DEFEND YOUR PRINCIPLE Â» â€”
-                            ZÃ©ro passe-droit, zÃ©ro rÃ©assortiment sauvage.
+                            « DEFEND YOUR PRINCIPLE » —
+                            Zéro passe-droit, zéro réassortiment sauvage.
 
                         </div>
 
@@ -623,11 +623,11 @@
                 <div class="support-card font-mono">
 
                     <span class="support-tag">
-                        BESOIN D'ASSISTANCE SUR VOTRE CLÃ‰ ?
+                        BESOIN D'ASSISTANCE SUR VOTRE CLÉ ?
                     </span>
 
                     <p class="support-p">
-                        Un problÃ¨me avec votre validation ou votre numÃ©ro de tÃ©lÃ©phone ?
+                        Un problème avec votre validation ou votre numéro de téléphone ?
                         Contactez le bureau d'admission NOAD.
                     </p>
 
@@ -635,7 +635,7 @@
                         href="{{ route('contact') }}"
                         class="support-link"
                     >
-                        CONTACTER LE SUPPORT WHITELIST â†’
+                        CONTACTER LE SUPPORT WHITELIST →
                     </a>
 
                 </div>
@@ -660,14 +660,14 @@
                     </span>
 
                     <h2 class="hist-title">
-                        MES CANDIDATURES & ACCÃˆS ATTRIBUÃ‰S
+                        MES CANDIDATURES & ACCÈS ATTRIBUÉS
                     </h2>
 
                 </div>
 
                 <div class="hist-right">
                     <span>
-                        REGISTRE EN TEMPS RÃ‰EL
+                        REGISTRE EN TEMPS RÉEL
                     </span>
                 </div>
 
@@ -681,11 +681,11 @@
                     <thead>
 
                         <tr>
-                            <th>RÃ‰FÃ‰RENCE DROP</th>
+                            <th>RÉFÉRENCE DROP</th>
                             <th>DATE SOUMISSION</th>
                             <th>STATUT ADMISSION</th>
-                            <th>CLÃ‰ CRYPTÃ‰E ATTRIBUÃ‰E</th>
-                            <th>FENÃŠTRE PRIORITAIRE</th>
+                            <th>CLÉ CRYPTÉE ATTRIBUÉE</th>
+                            <th>FENÊTRE PRIORITAIRE</th>
                             <th class="text-right">ACTION</th>
                         </tr>
 
@@ -849,7 +849,7 @@
 
 {{-- =============================================================
      07. STYLESHEET
-     NOAD WHITELIST REGISTRATION â€” TERRACE BRUTALISM
+     NOAD WHITELIST REGISTRATION — TERRACE BRUTALISM
 ============================================================= --}}
 
 <style>
@@ -1165,7 +1165,7 @@
 
 
 /* ================================================================
-   07. SÃ‰LECTEUR DE TAILLE
+   07. SÉLECTEUR DE TAILLE
 ================================================================ */
 
 .size-selector-strip {
@@ -1673,7 +1673,7 @@
 
 
 /* ================================================================
-   17. LEGAL + RÃ‰SEAUX SOCIAUX
+   17. LEGAL + RÉSEAUX SOCIAUX
 ================================================================ */
 
 .footer-bottom-legal {
@@ -1704,7 +1704,7 @@
 
 
 /* ================================================================
-   18. RESPONSIVE â€” TABLET
+   18. RESPONSIVE — TABLET
 ================================================================ */
 
 @media (max-width: 1024px) {
@@ -1717,7 +1717,7 @@
 
 
 /* ================================================================
-   19. RESPONSIVE â€” MOBILE
+   19. RESPONSIVE — MOBILE
 ================================================================ */
 
 @media (max-width: 680px) {
@@ -1763,7 +1763,7 @@
 
 
 /* ================================================================
-   20. RESPONSIVE â€” PETIT MOBILE
+   20. RESPONSIVE — PETIT MOBILE
 ================================================================ */
 
 @media (max-width: 480px) {

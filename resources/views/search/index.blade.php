@@ -1,10 +1,10 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 @section('content')
 
 <div class="noad-search-experience">
 
 {{-- =========================================================
-     01. EN-TÃŠTE SYSTÃˆME / PROTOCOLE
+     01. EN-TÊTE SYSTÈME / PROTOCOLE
 ========================================================== --}}
 
 <div class="search-sys-strip">
@@ -12,8 +12,8 @@
     <div class="container-search sys-flex">
 
         <div class="sys-meta-left font-mono">
-            <span class="dot-red-sq">â– </span>
-            ARCHIVE SYSTÃˆME // PROTOCOLE RECHERCHE
+            <span class="dot-red-sq">■</span>
+            ARCHIVE SYSTÈME // PROTOCOLE RECHERCHE
         </div>
 
         <div class="sys-meta-right font-mono">
@@ -41,14 +41,14 @@
             <div class="search-bar-wrap">
 
                 <span class="search-ico font-mono">
-                    âŒ•
+                    ⌕
                 </span>
 
                 <input
                     type="text"
                     name="q"
                     value="{{ $query }}"
-                    placeholder="RECHERCHER UNE PIÃˆCE, MATIÃˆRE, DROP..."
+                    placeholder="RECHERCHER UNE PIÈCE, MATIÈRE, DROP..."
                     class="search-giant-input"
                     autocomplete="off"
                     autofocus
@@ -60,7 +60,7 @@
                         class="search-clear-btn"
                         title="Effacer la recherche"
                     >
-                        âœ•
+                        ✕
                     </a>
                 @endif
 
@@ -82,8 +82,8 @@
 
                 <span class="tally-count font-bold">
                     {{ $products->total() }}
-                    RÃ‰SULTAT{{ $products->total() > 1 ? 'S' : '' }}
-                    TROUVÃ‰{{ $products->total() > 1 ? 'S' : '' }}
+                    RÉSULTAT{{ $products->total() > 1 ? 'S' : '' }}
+                    TROUVÉ{{ $products->total() > 1 ? 'S' : '' }}
                 </span>
 
                 @if($query)
@@ -123,7 +123,7 @@
             </div>
 
             <div class="section-title-right">
-                CATALOGUE PIÃˆCES
+                CATALOGUE PIÈCES
             </div>
 
         </div>
@@ -216,13 +216,13 @@
                 </div>
 
                 <h3 class="empty-title">
-                    AUCUN PRODUIT TROUVÃ‰
+                    AUCUN PRODUIT TROUVÉ
                 </h3>
 
                 @if($query)
 
                     <p class="empty-text">
-                        Aucun produit ne correspond Ã 
+                        Aucun produit ne correspond à
                         <strong>"{{ $query }}"</strong>.
                     </p>
 
@@ -238,8 +238,8 @@
                     href="{{ route('shop.index') }}"
                     class="empty-action font-mono"
                 >
-                    RETOUR Ã€ LA BOUTIQUE
-                    <span>â†’</span>
+                    RETOUR À LA BOUTIQUE
+                    <span>→</span>
                 </a>
 
             </div>
@@ -269,7 +269,7 @@
             <div class="pop-left">
 
                 <span class="glyph-trend text-accent">
-                    â†—
+                    ↗
                 </span>
 
                 RECHERCHES POPULAIRES
@@ -291,7 +291,7 @@
                         class="pop-tag"
                     >
                         {{ strtoupper($suggestion) }}
-                        <span class="arrow-up">â†—</span>
+                        <span class="arrow-up">↗</span>
                     </a>
                 @endforeach
             @else
@@ -336,7 +336,7 @@
             </span>
 
             <span class="statement-sub font-mono">
-                Toutes les piÃ¨ces sont confectionnÃ©es selon un cahier des charges rigide.
+                Toutes les pièces sont confectionnées selon un cahier des charges rigide.
             </span>
 
         </div>
@@ -395,7 +395,7 @@
 
 
 /* =====================================================================
-   01. BARRE SYSTÃˆME
+   01. BARRE SYSTÈME
 ====================================================================== */
 
 .search-sys-strip {
@@ -669,7 +669,7 @@
 
 
 /* =====================================================================
-   Ã‰TAT VIDE
+   ÉTAT VIDE
 ====================================================================== */
 
 .search-empty-state {
@@ -1067,7 +1067,7 @@
 
 
 /* =====================================================================
-   RESPONSIVE â€” TABLET
+   RESPONSIVE — TABLET
 ====================================================================== */
 
 @media (max-width: 1080px) {
@@ -1080,7 +1080,7 @@
 
 
 /* =====================================================================
-   RESPONSIVE â€” MOBILE
+   RESPONSIVE — MOBILE
 ====================================================================== */
 
 @media (max-width: 600px) {
